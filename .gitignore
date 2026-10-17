@@ -1,0 +1,8 @@
+# Editor and OS files
+.vscode/
+.claude/
+.idea/
+.DS_Store
+
+# Local configuration
+PORTFOLIO_CONTENT_DRAFT.md

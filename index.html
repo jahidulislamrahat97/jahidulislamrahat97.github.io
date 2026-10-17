@@ -4,771 +4,1283 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Professional Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Jahidul Islam Rahat — Embedded Systems Engineer</title>
+    <meta name="description"
+        content="Jahidul Islam Rahat — Embedded Systems Engineer and Research Assistant at Qatar University. Embedded systems, IoT, robotics and UAV." />
+    <meta name="author" content="Jahidul Islam Rahat" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Link previews (email, LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jahidul Islam Rahat — Embedded Systems Engineer" />
+    <meta property="og:description"
+        content="Research Assistant at Qatar University. Embedded systems, IoT, robotics and UAV. Seeking Master's / PhD opportunities." />
+    <meta property="og:url" content="https://jahidulislamrahat97.github.io/" />
+    <meta property="og:image" content="https://jahidulislamrahat97.github.io/assets/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Styles are pre-built from index.html. After adding new Tailwind classes, rebuild with:
+         npx tailwindcss@3.4.17 -i assets/css/input.css -o assets/css/tailwind.css --content index.html --minify -->
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
     <style>
         html {
             scroll-behavior: smooth;
         }
+
+        section,
+        article {
+            scroll-margin-top: 80px;
+        }
+
+        /* Project "Read more" toggle */
+        details.more>summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        details.more>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.more>summary .less,
+        details.more[open]>summary .read {
+            display: none;
+        }
+
+        details.more[open]>summary .less {
+            display: inline;
+        }
+        .tab-btn[aria-selected="true"] {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .tab-btn[aria-selected="false"] {
+            background: #1f2937;
+            color: #d1d5db;
+            border: 1px solid #374151;
+        }
+
+        .tab-btn[aria-selected="false"]:hover {
+            background: #374151;
+        }
     </style>
 </head>
 
-<body class="bg-gray-900 text-gray-300">
+<body class="bg-gray-900 text-gray-300 antialiased">
 
-    <!-- Navbar -->
+    <!-- Navbar (fixed) -->
     <header class="fixed top-0 left-0 w-full bg-gray-800 shadow z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold text-white">Jahidul Islam Rahat</div>
-            <nav class="space-x-6 ">
-                <a href="#home" class="text-gray-300 hover:text-white">Home</a>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
+            <a href="#about" class="text-lg sm:text-xl font-bold text-white">Jahidul Islam Rahat</a>
+
+            <nav class="hidden md:flex space-x-6 text-sm">
                 <a href="#about" class="text-gray-300 hover:text-white">About</a>
-                <a href="#skills" class="text-gray-300 hover:text-white">Skills</a>
                 <a href="#experience" class="text-gray-300 hover:text-white">Experience</a>
-                <a href="#achievements" class="text-gray-300 hover:text-white">Achievements</a>
                 <a href="#projects" class="text-gray-300 hover:text-white">Projects</a>
+                <a href="#skills" class="text-gray-300 hover:text-white">Skills</a>
+                <a href="#achievements" class="text-gray-300 hover:text-white">Achievements</a>
+                <a href="#mentoring" class="text-gray-300 hover:text-white">Mentoring</a>
                 <a href="#contact" class="text-gray-300 hover:text-white">Contact</a>
             </nav>
+
+            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white" aria-label="Open menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
         </div>
+
+        <nav id="mobile-menu" class="md:hidden hidden bg-gray-800 border-t border-gray-700 px-4 pb-3">
+            <a href="#about" class="block py-2 text-gray-300 hover:text-white">About</a>
+            <a href="#experience" class="block py-2 text-gray-300 hover:text-white">Experience</a>
+            <a href="#projects" class="block py-2 text-gray-300 hover:text-white">Projects</a>
+            <a href="#skills" class="block py-2 text-gray-300 hover:text-white">Skills</a>
+            <a href="#achievements" class="block py-2 text-gray-300 hover:text-white">Achievements</a>
+            <a href="#mentoring" class="block py-2 text-gray-300 hover:text-white">Mentoring</a>
+            <a href="#contact" class="block py-2 text-gray-300 hover:text-white">Contact</a>
+        </nav>
     </header>
 
-    <!-- Hero + About Section -->
-    <section id="home" class="min-h-screen flex items-center pt-24 bg-gray-900"
-        style=" background-image: url('/assets/bg.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-        <!-- style="background-image: url('/assets/me.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;"> -->
-        <div
-            class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center rounded-lg p-8  bg-opacity-70 text-gray-200 shadow-lg">
+    <main class="pt-16">
 
-            <!-- Left: Text Area -->
-            <div>
-                <h1 class="text-5xl font-bold text-white mb-4">Hi, I'm Jahidul Islam Rahat</h1>
-                <p class="text-xl text-gray-300 mb-4">
-                    Embedded Systems | IoT | Automation | UAV
-                </p>
-                <p class="text-gray-300 mb-6 leading-relaxed text-justify">
-                    I’m Jahidul Islam Rahat, a 25-year-old Embedded Systems Engineer with a strong passion for Robotics,
-                    IoT, and UAV
-                    technologies. My journey in these fields began in 2017, and I have been deeply engaged
-                    in these fields since 2019.
-            
-                </p>
-                <p class="text-gray-300 mb-6 leading-relaxed text-justify">
-            
-                    Currently, I work as a Research Assistant (Embedded Systems Engineer) at Qatar University.
-                    Previously, I held
-                    full-time roles for over four years as an Embedded Systems Engineer – II and R&D Engineer, gaining
-                    hands-on
-                    experience in designing, prototyping, and deploying embedded solutions.
-            
-                </p>
-                <p class="text-gray-300 mb-6 leading-relaxed text-justify">
-                    I hold a Diploma in Electrical Engineering and a Bachelor of Engineering in Computer Science
-                    Engineering. My
-                    professional drive comes from solving complex, real-life problems through technology, and I
-                    continuously seek to expand
-                    my expertise in cutting-edge domains like UAV systems.
-                </p>
-            
-                <p class="text-gray-300 mb-6 leading-relaxed text-justify">
-                    I thrive on working with emerging technologies and turning innovative concepts into practical, impactful
-                    solutions.
-                </p>
-                <a href="#contact"
-                    class="px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition duration-300 inline-block">
-                    Hire Me
-                </a>
+        <!-- About -->
+        <section id="about" class="bg-gray-900 bg-gradient-to-b from-gray-900 to-slate-900">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+                <div class="flex flex-col-reverse md:flex-row md:items-start gap-8 md:gap-12">
+                    <div class="flex-1">
+                        <h1 class="text-3xl sm:text-5xl font-bold text-white">Jahidul Islam Rahat</h1>
+                        <p class="mt-3 text-lg text-gray-200">
+                            Research Assistant (Embedded Systems Engineer), Qatar University
+                        </p>
+                        <p class="mt-1 text-gray-300">Department of Electrical Engineering · Doha, Qatar</p>
+
+                        <div class="mt-5">
+                            <p class="text-sm font-semibold uppercase tracking-wider text-gray-300">Research interests</p>
+                            <div class="mt-2 flex flex-wrap gap-2 text-sm">
+                                <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200">Embedded Systems</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200">Internet of Things</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200">Robotics</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200">Automation</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200">UAV</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-4 leading-relaxed text-gray-200 max-w-3xl">
+                            <p>
+                                I am an Embedded Systems Engineer working on robotics, IoT and UAV technologies. I
+                                started building hardware in 2017 and have worked in the field professionally since
+                                2019.
+                            </p>
+                            <p>
+                                I am currently a Research Assistant at the Department of Electrical Engineering, Qatar
+                                University. Before that, I spent nearly five years in industry as a Firmware Engineer
+                                and R&amp;D Engineer, taking embedded products from prototype to large-scale
+                                deployment, including a security system running in 800+ retail stores across
+                                Bangladesh.
+                            </p>
+                            <p>
+                                I hold a B.Sc. in Computer Science and Engineering and a Diploma in Electrical
+                                Engineering. I am now seeking <strong class="text-white">Master's / PhD
+                                    opportunities</strong> and <strong class="text-white">engineering roles</strong> in
+                                embedded systems, IoT, robotics and UAVs.
+                            </p>
+                        </div>
+
+                        <!-- Quick links -->
+                        <div class="mt-6 flex flex-wrap gap-3 text-sm">
+                            <a href="mailto:jahidulislamrahat97@gmail.com"
+                                class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6M4.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5v-11A1.5 1.5 0 014.5 5z" /></svg>
+                                Email
+                            </a>
+                            <!-- CV: replace assets/cv.pdf with the latest CV -->
+                            <a href="assets/cv.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-600 text-white rounded-lg hover:bg-gray-700 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" /></svg>
+                                Download CV
+                            </a>
+                            <a href="https://linkedin.com/in/jahidul-islam-rahat/" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-600 text-white rounded-lg hover:bg-gray-700 transition">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.75 0-5 2.25-5 5v14c0 2.75 2.25 5 5 5h14c2.75 0 5-2.25 5-5v-14c0-2.75-2.25-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.25c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.25h-3v-4.75c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.83h-3v-9h2.88v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.6v4.71z" /></svg>
+                                LinkedIn
+                            </a>
+                            <!-- Google Scholar / ORCID: set your profile links and uncomment
+                            <a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-600 text-white rounded-lg hover:bg-gray-700 transition">Google Scholar</a>
+                            <a href="https://orcid.org/YOUR_ORCID" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-600 text-white rounded-lg hover:bg-gray-700 transition">ORCID</a>
+                            -->
+                        </div>
+                    </div>
+
+
+                    <img src="assets/me.jpg" alt="Jahidul Islam Rahat"
+                        class="w-36 h-36 sm:w-44 sm:h-44 md:w-56 md:h-56 rounded-full object-cover border-4 border-gray-700 shadow-lg shrink-0" />
+                </div>
+
+                <!-- Key numbers -->
+                <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                    <div class="p-4 rounded-lg bg-gray-800 border border-gray-700">
+                        <div class="text-2xl font-bold text-white">5+ yrs</div>
+                        <div class="text-sm text-gray-300">Industry &amp; research</div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-800 border border-gray-700">
+                        <div class="text-2xl font-bold text-white">5</div>
+                        <div class="text-sm text-gray-300">Market-ready products</div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-800 border border-gray-700">
+                        <div class="text-2xl font-bold text-white">1</div>
+                        <div class="text-sm text-gray-300">Patent</div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-800 border border-gray-700">
+                        <div class="text-2xl font-bold text-white">3 / 11</div>
+                        <div class="text-sm text-gray-300">Research grants won / contributed to</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Experience -->
+        <section id="experience" class="bg-gray-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+                <h2 class="text-2xl font-bold text-white text-center mb-8">Education &amp; Experience</h2>
+                <div class="grid gap-10 md:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] md:gap-6">
+                    <!-- Education (left column) -->
+                    <div id="education" class="md:sticky md:top-24 md:self-start">
+                        <h3 class="mb-6 text-sm font-semibold uppercase tracking-wider text-gray-300">Education</h3>
+                        <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">B.Sc. in Computer Science and Engineering</h3>
+                        <p class="text-gray-400">Dhaka International University, Dhaka, Bangladesh</p>
+                            <p class="text-sm text-blue-300">Completed alongside full-time work</p>
+                        <!-- <p class="text-sm text-gray-400">CGPA: x.xx / 4.00 · Thesis: ...</p> -->
+                        <p class="text-sm text-gray-400">2020 – 2024</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">Diploma in Electrical Engineering</h3>
+                        <p class="text-gray-400">CCN Polytechnic Institute, Cumilla, Bangladesh</p>
+                        <p class="text-sm text-gray-400">2015 – 2019</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">Secondary School Certificate (Science)</h3>
+                        <p class="text-gray-400">Hazi Moin Uddin High School, Chandpur, Bangladesh</p>
+                        <p class="text-sm text-gray-400">2015</p>
+                    </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience (right column) -->
+                    <div>
+                        <h3 class="mb-6 text-sm font-semibold uppercase tracking-wider text-gray-300">Experience</h3>
+                        <div class="space-y-8 border-l-2 border-gray-600 pl-6">
+                    <div class="relative">
+                        <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-blue-500"></span>
+                        <h3 class="text-lg font-semibold text-white">Research Assistant (Embedded Systems
+                                Engineer)</h3>
+                        <p class="text-gray-400">Qatar University, Department of Electrical Engineering — Doha, Qatar
+                        </p>
+                        <p class="text-sm text-gray-400">Oct 2024 – Present</p>
+
+                        <!-- Projects at Qatar University -->
+                        <ul class="mt-3 ml-6 list-disc marker:text-blue-400 space-y-5">
+                            <li class="pl-1">
+                                <p class="font-semibold text-blue-300">Energy-Efficient Clear Solar Glass Greenhouse</p>
+                                <dl class="mt-1 text-sm grid grid-cols-[6.5rem_1fr] gap-x-2 gap-y-0.5">
+                                    <dt class="text-gray-400">Supervisor</dt>
+                                    <dd class="text-white">Prof. S. M. Muyeen</dd>
+                                    <dt class="text-gray-400">Position</dt>
+                                    <dd class="text-gray-300">Professor, Department of Electrical Engineering, Qatar
+                                        University</dd>
+                                    <dt class="text-gray-400">Email</dt>
+                                    <dd><a href="mailto:sm.muyeen@qu.edu.qa" class="text-gray-300 hover:text-white hover:underline">sm.muyeen@qu.edu.qa</a></dd>
+                                </dl>
+                                <p class="mt-2">Developing a 5 m × 5 m fully automated greenhouse on the Qatar University campus, designed with semi-transparent solar panels for energy-efficient food production in Qatar's hot, arid climate. <a href="#project-greenhouse" class="text-blue-400 hover:underline whitespace-nowrap">View project →</a></p>
+                            </li>
+                            <li class="pl-1">
+                                <p class="font-semibold text-blue-300">Autonomous Drone Platforms</p>
+                                <dl class="mt-1 text-sm grid grid-cols-[6.5rem_1fr] gap-x-2 gap-y-0.5">
+                                    <dt class="text-gray-400">Supervisor</dt>
+                                    <dd class="text-white">Dr. Muhammad E. H. Chowdhury</dd>
+                                    <dt class="text-gray-400">Position</dt>
+                                    <dd class="text-gray-300">Assistant Professor, Department of Electrical Engineering, Qatar
+                                        University</dd>
+                                    <dt class="text-gray-400">Email</dt>
+                                    <dd><a href="mailto:mchowdhury@qu.edu.qa" class="text-gray-300 hover:text-white hover:underline">mchowdhury@qu.edu.qa</a></dd>
+                                </dl>
+                                <p class="mt-2">Developed autonomous hexacopter and VTOL drone platforms for research on GPS-denied and vision-based navigation, along with a custom ground control system for both platforms. <a href="#project-drone" class="text-blue-400 hover:underline whitespace-nowrap">View project →</a></p>
+                            </li>
+                            <li class="pl-1">
+                                <p class="font-semibold text-blue-300">IntraBurn — Closed-Loop Burn Resuscitation</p>
+                                <dl class="mt-1 text-sm grid grid-cols-[6.5rem_1fr] gap-x-2 gap-y-0.5">
+                                    <dt class="text-gray-400">Supervisor</dt>
+                                    <dd class="text-white">Dr. Muhammad E. H. Chowdhury</dd>
+                                    <dt class="text-gray-400">Position</dt>
+                                    <dd class="text-gray-300">Assistant Professor, Department of Electrical Engineering, Qatar
+                                        University</dd>
+                                    <dt class="text-gray-400">Email</dt>
+                                    <dd><a href="mailto:mchowdhury@qu.edu.qa" class="text-gray-300 hover:text-white hover:underline">mchowdhury@qu.edu.qa</a></dd>
+                                </dl>
+                                <p class="mt-2">Developed an automated gravity IV infusion system dedicated to burn patients. <a href="#project-intraburn" class="text-blue-400 hover:underline whitespace-nowrap">View project →</a></p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-gray-500"></span>
+                        <h3 class="text-lg font-semibold text-white">Engineer Level-2 (Embedded Software)</h3>
+                        <p class="text-gray-400">Datasoft Manufacturing &amp; Assembly Ltd. (DMA) — Dhaka,
+                            Bangladesh</p>
+                        <p class="text-sm text-gray-400">May 2022 – Aug 2024</p>
+                        <ul class="mt-2 list-disc ml-5 space-y-1">
+                            <li>Designed and developed firmware for IoT-based automation, agricultural monitoring and
+                                vessel tracking devices.</li>
+                            <li>Developed firmware for products deployed at scale: DMA Sentry (800+ units), MoreFish,
+                                AMR (Dhaka WASA) and Jahaji.</li>
+                            <li>Assisted in circuit design and prototyping; prepared technical documentation from
+                                project and client requirements.</li>
+                        </ul>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-gray-500"></span>
+                        <h3 class="text-lg font-semibold text-white">R&amp;D Engineer (Embedded System)</h3>
+                        <p class="text-gray-400">ANTT Robotics Ltd — Dhaka, Bangladesh</p>
+                        <p class="text-sm text-gray-400">Sep 2019 – May 2022</p>
+                        <ul class="mt-2 list-disc ml-5 space-y-1">
+                            <li>Designed and developed firmware for Edubot, School of Block, ANT Robo and Edubot Earth.
+                            </li>
+                            <li>Contributed to open-source projects, including the iotsnacksbox library.</li>
+                            <li>Used 2D/3D design and 3D printing for prototyping and product development.</li>
+                            <li>Created IoT and robotics education curricula.</li>
+                        </ul>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-gray-500"></span>
+                        <h3 class="text-lg font-semibold text-white">Robotics Trainer &amp; Curriculum Developer
+                                (Part-time)</h3>
+                        <p class="text-gray-400">Robo Lab BD — Dhaka, Bangladesh</p>
+                        <p class="text-sm text-gray-400">Nov 2020 – Nov 2021</p>
+                        <ul class="mt-2 list-disc ml-5 space-y-1">
+                            <li>Delivered hands-on robotics training to students of various levels and developed
+                                teaching materials.</li>
+                        </ul>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-gray-500"></span>
+                        <h3 class="text-lg font-semibold text-white">Intern</h3>
+                        <p class="text-gray-400">Ai Robotics Asia &amp; Rainbow Automation Ltd — Dhaka, Bangladesh</p>
+                        <p class="text-sm text-gray-400">Feb 2019 – Jul 2019</p>
+                        <ul class="mt-2 list-disc ml-5 space-y-1">
+                            <li>Hands-on training in robotics, automation technologies and embedded system design.</li>
+                        </ul>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="bg-gray-900">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+                <!-- Tabs: Research & Projects | Patent & Publications -->
+                <div class="flex flex-wrap justify-center gap-2 mb-6" role="tablist">
+                    <button type="button" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition" role="tab" data-tab="panel-projects"
+                        aria-selected="true">Research &amp; Projects</button>
+                    <button type="button" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition" role="tab" data-tab="panel-publications"
+                        aria-selected="false">Patent &amp; Publications</button>
+                </div>
+
+                <div id="panel-projects" role="tabpanel">
+                <h2 class="text-2xl font-bold text-white text-center mb-2">Research &amp; Projects</h2>
+                <p class="text-gray-400 text-center mb-8">Developed 5 market-ready products and secured 1 patent. Contributed to 9
+                    national and 2 international research grants.</p>
+
+                <!--
+                    Project card template — copy into a group, fill in, and remove the arrows/count for a single photo.
+                    The paragraph is cut to fit automatically, with a Read more / Show less button when it is long.
+
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/SLUG/main.jpg,assets/projects/SLUG/1.jpg">
+                            <img src="assets/projects/SLUG/main.jpg" alt="NAME" class="w-full h-full object-cover" loading="lazy" />
+                            (copy the expand, prev and next buttons and the count span from another card)
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">NAME — SHORT DESCRIPTION</h3>
+                            <p class="text-sm text-blue-400">ORGANISATION · TYPE</p>
+                            <p class="mt-3 leading-relaxed">ONE PARAGRAPH: what it is, what you did, results.</p>
+                        </div>
+                    </article>
+                -->
+
+                <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Research at Qatar University</h3>
+                <div class="space-y-6">
+                    <!-- Energy-Efficient Clear Solar Glass Greenhouse -->
+                    <article id="project-greenhouse" class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden md:flex md:flex-row-reverse">
+                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/greenhouse/main.jpg,assets/projects/greenhouse/1.jpg">
+                            <img src="assets/projects/greenhouse/main.jpg" alt="Multi-crop hydroponic system tested in the lab" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 2</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Energy-Efficient Clear Solar Glass Greenhouse for Higher Food Production in Qatar</h3>
+                            <p class="text-sm text-blue-400">Qatar University · Research · 2024 – 2026 · Supervisor: Prof. S. M. Muyeen</p>
+                            <p class="mt-3 leading-relaxed">The project (MME04-0607-230060) is funded with USD 500,000 by the Qatar
+                                Research, Development and Innovation (QRDI) Council. We are developing a 5 m × 5 m fully
+                                automated greenhouse on the Qatar University campus, designed with semi-transparent solar
+                                panels for energy-efficient food production in Qatar's hot, arid climate. I am developing
+                                the greenhouse's automation, covering a multi-crop hydroponic system with automatic
+                                nutrient and pH control, a climate sensing and control system, and solar power
+                                monitoring, all connected to a central server. These systems have been developed and
+                                tested in the lab and are waiting for deployment once the greenhouse construction is
+                                complete.</p>
+                        </div>
+                    </article>
+
+                    <!-- Autonomous Hexacopter and VTOL Drone Platforms -->
+                    <article id="project-drone" class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden md:flex md:flex-row-reverse">
+                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/drone/main.jpg,assets/projects/drone/1.jpg,assets/projects/drone/2.jpg">
+                            <img src="assets/projects/drone/main.jpg" alt="Autonomous VTOL drone platform" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 3</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Autonomous Hexacopter and VTOL Drone Platforms</h3>
+                            <p class="text-sm text-blue-400">Qatar University · Research · Supervisor: Dr. Muhammad E. H. Chowdhury</p>
+                            <p class="mt-3 leading-relaxed">I developed autonomous hexacopter and VTOL drone platforms for research
+                                on GPS-denied and vision-based navigation, along with a custom ground control system for
+                                both platforms. The autonomy runs on two levels: an automation system on the ground
+                                control station, which we use for development and testing, and an onboard automation
+                                system for deployment, which is still under development. I also built a unified codebase
+                                that runs in both simulation (SITL) and on the real flight hardware, enabling rapid
+                                simulation-to-hardware development and testing.</p>
+                        </div>
+                    </article>
+
+                    <!-- IntraBurn — Closed-Loop Burn Resuscitation -->
+                    <article id="project-intraburn" class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden md:flex md:flex-row-reverse">
+                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/intraburn/main.jpg,assets/projects/intraburn/1.jpg,assets/projects/intraburn/2.jpg">
+                            <img src="assets/projects/intraburn/main.jpg" alt="IntraBurn automated IV infusion system" class="w-full h-full object-cover object-[50%_78%]" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 3</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">IntraBurn — Closed-Loop Burn Resuscitation</h3>
+                            <p class="text-sm text-blue-400">Qatar University · Research · Supervisor: Dr. Muhammad E. H. Chowdhury</p>
+                            <p class="mt-3 leading-relaxed">IntraBurn is an automated gravity IV infusion system dedicated to burn
+                                patients. It combines a bedside IV gateway that counts every drop and controls a standard
+                                gravity IV line, a wireless device that measures urine output, and a server that works
+                                out each patient's fluid plan and adjusts it every hour within the limits the doctor sets.
+                                The result is that one nurse can look after several burn patients from a single
+                                dashboard, with far less room for error. The system has been built and tested in the
+                                lab, where the drop-rate error stayed within 1.2%, the delivered volume within 2.7% and
+                                the urine readings within 3.2%, and the infusion rate recovered within about 45 seconds
+                                after a line blockage.</p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <h3 class="mt-12 mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Industry Products</h3>
+                <div class="grid md:grid-cols-2 gap-6 items-start">
+                    <!-- DMA Sentry — Smart Security System -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="hidden md:flex h-56 w-full shrink-0 bg-gradient-to-br from-indigo-900/60 to-gray-900 items-center justify-center" aria-hidden="true">
+                            <svg class="w-16 h-16 text-indigo-300 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" /></svg>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">DMA Sentry — Smart Security System</h3>
+                            <p class="text-sm text-blue-400">Datasoft · Product</p>
+                            <p class="mt-3 leading-relaxed">DMA Sentry is a wireless IoT security system built for retail stores. A gateway connects to wireless
+                                sensors around the store, detects intrusions, identifies their type and
+                                instantly sends an alert with the location to a central server, while
+                                sounding an on-site alarm. It can disarm itself automatically or by
+                                remote command from administrators outside business hours, and it
+                                switches between WiFi and GSM based on signal strength so no alert is
+                                ever lost. Firmware can be updated over the air (OTA), so devices in the
+                                field are upgraded remotely without a site visit. Developed the firmware
+                                using C/C++ and FreeRTOS. The system is deployed in 800+ Shwapno super
+                                shops across all 64 districts of Bangladesh.</p>
+                        </div>
+                    </article>
+
+                    <!-- MoreFish — Smart Water Quality Monitoring -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/morefish/main.jpg,assets/projects/morefish/1.jpg,assets/projects/morefish/2.jpg,assets/projects/morefish/3.jpg">
+                            <img src="assets/projects/morefish/main.jpg" alt="MoreFish — Water Quality Monitoring" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">MoreFish — Smart Water Quality Monitoring</h3>
+                            <p class="text-sm text-blue-400">Datasoft · Product</p>
+                            <p class="mt-3 leading-relaxed">MoreFish is a solar-powered IoT device that monitors water quality in fish farms in real time. Floating
+                                in the pond, it reads a set of water-quality sensors and sends the data
+                                over GSM to a central server, which analyses it and gives farmers
+                                practical advice so they can act before conditions harm their fish.
+                                Developed the device firmware using C/C++ and FreeRTOS, with MQTT for
+                                data communication. By helping farmers keep water quality in the right
+                                range, MoreFish has cut feed costs by 15–25% and has operated in 15 fish
+                                farms. The system was later sold in Indonesia.</p>
+                        </div>
+                    </article>
+
+                    <!-- AMR — Automated Meter Reading -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/amr/main.jpg">
+                            <img src="assets/projects/amr/main.jpg" alt="AMR — Automated Meter Reading" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">AMR — Automated Meter Reading</h3>
+                            <p class="text-sm text-blue-400">Datasoft · Product</p>
+                            <p class="mt-3 leading-relaxed">AMR is a plug-and-play GSM device designed to fit onto the analog water meters already installed in
+                                homes, automating meter reading without replacing or modifying them. It
+                                records daily water usage, stores a week of data locally and then sends
+                                it to a central server for billing, and it answers on-demand requests
+                                and can be reconfigured remotely, so no one needs to visit the site.
+                                Developed the firmware using C/C++ and FreeRTOS on ESP32. The system is
+                                deployed in 100+ units with Dhaka WASA.</p>
+                        </div>
+                    </article>
+
+                    <!-- Jahaji — Ship Tracking System -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/jahaji/main.jpg,assets/projects/jahaji/1.jpg,assets/projects/jahaji/2.jpg">
+                            <img src="assets/projects/jahaji/main.jpg" alt="Jahaji — Ship Tracking System" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 3</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Jahaji — Ship Tracking System</h3>
+                            <p class="text-sm text-blue-400">Datasoft · Product</p>
+                            <p class="mt-3 leading-relaxed">Jahaji is a real-time IoT tracking device for ships and river vessels. It reports each vessel's
+                                location, speed, battery level, network strength and GPS satellite count
+                                to a central server, and lets the crew raise an SOS alert in an
+                                emergency. To stay connected on waterways with patchy coverage, it uses
+                                two SIM cards that take over from each other automatically, and all data
+                                is encrypted. Developed the firmware on the A9G GSM/GPS platform in
+                                C/C++ using the A9G SDK, with MQTT for data communication. The system
+                                was piloted on several different types of ships.</p>
+                        </div>
+                    </article>
+
+                    <!-- Edubot — Educational Robot -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/edubot/main.jpg,assets/projects/edubot/1.jpg,assets/projects/edubot/2.jpg,assets/projects/edubot/3.jpg">
+                            <img src="assets/projects/edubot/main.jpg" alt="Edubot — Educational Robot" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Edubot — Educational Robot</h3>
+                            <p class="text-sm text-blue-400">ANTT Robotics · Product</p>
+                            <p class="mt-3 leading-relaxed">Edubot is an educational robot that teaches children programming logic and robotics through play, using
+                                block-based Scratch programming in both Bangla and English. Children
+                                build their own projects, such as a line follower, an obstacle avoider,
+                                a maze solver or simple music, using its sensors. Designed the robot's
+                                system architecture and developed its firmware, including a runtime that
+                                executes any Scratch program sent from the app over Bluetooth, and over-
+                                the-air (OTA) firmware updates over WiFi. Also wrote a book on robotics
+                                and programming that explains sensors and coding in a child-friendly
+                                way. Funded by the Bangladesh government and international investors,
+                                Edubot has been deployed in four countries.</p>
+                        </div>
+                    </article>
+
+                    <!-- School of Block — IoT Development Kit -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/sob/main.jpg,assets/projects/sob/1.jpg,assets/projects/sob/2.jpg,assets/projects/sob/3.jpg">
+                            <img src="assets/projects/sob/main.jpg" alt="School of Block — IoT Development Kit" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">School of Block — IoT Development Kit</h3>
+                            <p class="text-sm text-blue-400">ANTT Robotics · Product</p>
+                            <p class="mt-3 leading-relaxed">School of Block is an IoT development kit that lets beginners build real Internet of Things projects
+                                using block-based Scratch programming, with no prior coding experience.
+                                The platform combines sensor inputs and event-driven logic, and helps
+                                students learn to work with an IoT device and an IoT server, making it
+                                suitable for both education and rapid prototyping. Designed the system
+                                architecture and developed the ESP32 firmware, including a runtime that
+                                executes any Scratch program sent over Bluetooth and over-the-air (OTA)
+                                firmware updates over WiFi. Funded by the Bangladesh government and
+                                international investors, the kit has been deployed in four countries.</p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <h3 class="mt-12 mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Grant-Funded, Competition &amp; Early Projects</h3>
+                <div class="grid md:grid-cols-2 gap-6 items-start">
+                    <!-- Maysha — Service Robot -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/maysha/main.jpg,assets/projects/maysha/1.jpg,assets/projects/maysha/2.jpg,assets/projects/maysha/3.jpg">
+                            <img src="assets/projects/maysha/main.jpg" alt="Maysha — Service Robot" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Maysha — Service Robot</h3>
+                            <p class="text-sm text-blue-400">Ai Robotics Asia · Internship project</p>
+                            <p class="mt-3 leading-relaxed">Maysha is a service robot built to serve food in restaurants and to work as an anchor or information-
+                                desk robot, speaking with people in both Bangla and English. Indoors it
+                                navigates autonomously by following a track using image processing, and
+                                outdoors it can be driven manually. As an internship trainee at Ai
+                                Robotics Asia, worked on its electrical and mechanical drive system,
+                                designed its 2D base plate and programmed its anchoring services.</p>
+                        </div>
+                    </article>
+
+                    <!-- Erix — Humanoid Social Robot -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/erix/main.jpg,assets/projects/erix/1.jpg,assets/projects/erix/2.jpg,assets/projects/erix/3.jpg">
+                            <img src="assets/projects/erix/main.jpg" alt="Erix — Humanoid Social Robot" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Erix — Humanoid Social Robot</h3>
+                            <p class="text-sm text-blue-400">Personal project · 2017</p>
+                            <p class="mt-3 leading-relaxed">Erix was my first humanoid robot, a dream that started as sketches in a school notebook, long before I
+                                had a computer or internet access. After starting college, I taught
+                                myself programming, electronics and mechanics and built it in 2017,
+                                making Erix the fourth humanoid robot built in Bangladesh. Erix can hold
+                                conversations in Bangla and English, move around and grip objects with
+                                its own hands. I designed its mechanical structure and built its control
+                                system. I also developed a companion app that works as part of the
+                                robot: it handles speech recognition and speech synthesis to hold
+                                conversations with people, and sends commands to Erix over Bluetooth to
+                                move its face in sync with its speech and to perform gestures such as
+                                moving its hands and shaking hands. Building Erix taught me power
+                                electronics, mechanical design, motor selection and wireless
+                                programming, the foundation for everything I have built since.</p>
+                        </div>
+                    </article>
+
+                    <!-- Virtual Hardware Lab -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/vhl/main.jpg,assets/projects/vhl/1.jpg,assets/projects/vhl/2.jpg,assets/projects/vhl/3.jpg">
+                            <img src="assets/projects/vhl/main.jpg" alt="Virtual Hardware Lab" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Virtual Hardware Lab</h3>
+                            <p class="text-sm text-blue-400">Research project · ICT Innovation Grant 2020</p>
+                            <p class="mt-3 leading-relaxed">Virtual Hardware Lab is a real-time hardware simulation platform that lets students learn and test
+                                embedded systems without owning physical hardware. Started during the
+                                2020 COVID-19 lockdown, when many students interested in robotics and
+                                IoT had no access to equipment, it lets students work with real sensor
+                                data virtually, significantly reducing development and training costs.
+                                The project was funded by the ICT Innovation Grant 2020 (USD 4,700) from
+                                the Bangladesh ICT Division.</p>
+                        </div>
+                    </article>
+
+                    <!-- Green Source — UAV Seed-Ball Afforestation -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/greensource/main.jpg,assets/projects/greensource/1.jpg,assets/projects/greensource/2.jpg,assets/projects/greensource/3.jpg">
+                            <img src="assets/projects/greensource/main.jpg" alt="Green Source — UAV Seed-Ball Afforestation" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Green Source — UAV Seed-Ball Afforestation</h3>
+                            <p class="text-sm text-blue-400">Research project · ICT Special Grant 2019 · NASA Space Apps 2019 Champion</p>
+                            <p class="mt-3 leading-relaxed">Green Source is a UAV system for large-scale afforestation that drops seed balls (seeds wrapped in clay
+                                and compost) to restore forests and fight deforestation. Developed
+                                multirotor drone platforms (quadcopter, hexacopter and octocopter) with
+                                a seed-ball dropping mechanism, supporting autonomous flight, targeted
+                                seed dispersal and environmental data logging. The project won the NASA
+                                Space Apps Challenge 2019 in Bangladesh, received the ICT Special Grant
+                                2019 (USD 4,700) from the Bangladesh ICT Division, and the system was
+                                later adopted for operational evaluation by the Bangladesh Air Force.</p>
+                        </div>
+                    </article>
+
+                    <!-- RA-Bot — Research Assistant Robot -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/rabot/main.jpg,assets/projects/rabot/1.jpg,assets/projects/rabot/2.jpg,assets/projects/rabot/3.jpg">
+                            <img src="assets/projects/rabot/main.jpg" alt="RA-Bot — Research Assistant Robot" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">RA-Bot — Research Assistant Robot</h3>
+                            <p class="text-sm text-blue-400">Research project · ICT Innovation Grant 2018</p>
+                            <p class="mt-3 leading-relaxed">RA-Bot is a 5-DOF robotic arm designed to assist researchers in the lab, so they can handle hazardous
+                                materials such as chemicals, explosives and biological samples from a
+                                safe distance. Designed and implemented the arm for academic research
+                                and laboratory automation, with precise motion control, modular end-
+                                effectors and programmable task execution, along with a custom control
+                                board and desktop software for both live remote control and repeatable
+                                automated tasks. The project was funded by the ICT Innovation Grant 2018
+                                (USD 5,800) from the Bangladesh ICT Division.</p>
+                        </div>
+                    </article>
+
+                    <!-- Cleaner X — Autonomous Trash-Collecting Boat -->
+                    <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/cleanerx/main.jpg,assets/projects/cleanerx/1.jpg,assets/projects/cleanerx/2.jpg,assets/projects/cleanerx/3.jpg">
+                            <img src="assets/projects/cleanerx/main.jpg" alt="Cleaner X — Autonomous Trash-Collecting Boat" class="w-full h-full object-cover" loading="lazy" />
+                            <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                            </button>
+                            <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1">
+                            <h3 class="text-xl font-semibold text-white">Cleaner X — Autonomous Trash-Collecting Boat</h3>
+                            <p class="text-sm text-blue-400">Competition project · NASA Space Apps Challenge 2019 Runner-up</p>
+                            <p class="mt-3 leading-relaxed">Cleaner X tackles water pollution with two solutions working together. The first is an automatic boat
+                                that collects floating and submerged waste from rivers and the sea,
+                                stores it on board and unloads it at a dumping station, where it is
+                                sorted and sent for recycling. The second is a mobile app that works
+                                like a social network for clean-ups: users earn points for disposing of
+                                waste and for reporting waste piles with photos, so authorities can find
+                                and remove them, and the top contributors are recognised each year. The
+                                project was Runner-up and a Global Nominee at the NASA Space Apps
+                                Challenge 2019.</p>
+                        </div>
+                    </article>
+                </div>
+
             </div>
 
-            <!-- Right: Optional small image, hidden for now -->
-            <div class="hidden md:flex justify-center">
-                <!-- Uncomment if needed -->
-                <!-- <img src="/assets/me.jpg" alt="Profile" class="w-48 rounded-2xl shadow-lg"> -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-gray-800">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <h2 class="text-3xl font-bold text-white mb-10">Skills</h2>
-            <p class="text-gray-400 mb-10 max-w-3xl mx-auto">
-                Experienced in embedded systems, IoT product development, and full-stack firmware engineering with a
-                strong grasp of both hardware and software integration.
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">Programming Language & Script</h3>
-                    <p class="text-gray-300">C, C++, Python, HTML, CSS, JavaScript (Basic)</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">SDK, Framework & OS:</h3>
-                    <p class="text-gray-300">FreeRTOS, ESP-IDF, Arduino, A9G OS, Linux, Raspbian, Windows.</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">Hardware</h3>
-                    <p class="text-gray-300">Arduino, STM, ESP, A9G, Raspberry pi.</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">Wireless & IoT Communication Protocol</h3>
-                    <p class="text-gray-300">WiFi, Bluetooth, GSM 2G/3G, BLE, MQTT, HTTP, RF, Mesh Network.
+                <div id="panel-publications" role="tabpanel" class="hidden">
+                    <h2 class="text-2xl font-bold text-white text-center mb-2">Patent &amp; Publications</h2>
+                    <p class="text-gray-400 text-center">1 international patent application, 1 book chapter and 2 IEEE conference papers.</p>
+                    <p class="mt-1 mb-8 text-sm text-gray-300 text-center">Also:
+                        <span class="px-1.5 py-0.5 rounded border text-xs font-semibold bg-emerald-500/20 text-emerald-300 border-emerald-500/40">1 conference paper accepted</span>
+                        (to appear) and
+                        <span class="px-1.5 py-0.5 rounded border text-xs font-semibold bg-yellow-500/20 text-yellow-300 border-yellow-500/40">1 journal article under review</span>.
                     </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">PCB Design</h3>
-                    <p class="text-gray-300">EasyEDA.</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">CAD Tools</h3>
-                    <p class="text-gray-300">Fushion 360, Sharpr3D.</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">Fabrication</h3>
-                    <p class="text-gray-300">2D & 3D Design, Laser Cutting, 3D Printing</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">Circuit Research & Simulation</h3>
-                    <p class="text-gray-300">Fritzing, Tinker Cad, Proteus.</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">Version Management</h3>
-                    <p class="text-gray-300">Github</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-200 mb-2">Additional Skills</h3>
-                    <p class="text-gray-300">Product & Raw Material Sourcing</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 bg-gray-900">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-3xl font-bold text-white text-center mb-12">Experience</h2>
 
-            <div class="grid md:grid-cols-2 gap-10">
-                <!-- Left Column: Education & Internships -->
-                <div class="space-y-10">
-                    <!-- Education -->
-                    <div>
-                        <h3 class="text-2xl font-semibold text-gray-200 mb-4">🎓 Education</h3>
-                        <ul class="space-y-6 text-gray-400">
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">BSc in Computer Science Engineering</p>
-                                    <p class="text-sm text-gray-500">Dhaka International University, Dhaka, Bangladesh
-                                    </p>
-                                    <p class="text-sm text-gray-500">2020 - 2024</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Diploma in Electrical Engineering</p>
-                                    <p class="text-sm text-gray-500">CCN Polytechnic Institute, Cumilla, Bangladesh</p>
-                                    <p class="text-sm text-gray-500">2015 - 2019</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Secondary School Certificate (SSC)</p>
-                                    <p class="text-sm text-gray-500">Group of Science</p>
-                                    <p class="text-sm text-gray-500">Hazi Moin Uddin High School, Chandpur, Bangladesh
-                                    </p>
-                                    <p class="text-sm text-gray-500">2010 - 2015</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-
-
-                    <!-- Co-Curricular Activities -->
-                    <!-- Co-Curricular Activities -->
-                    <div>
-                        <h3 class="text-2xl font-semibold text-gray-200 mb-4">🎯 Co-Curricular Activities</h3>
-                        <ul class="space-y-6 text-gray-400">
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Novodhara Library and Cultural Center</p>
-                                    <p class="text-sm text-gray-500">Science and Technology Secretary</p>
-                                    <p class="text-sm text-gray-500">2020 - Present</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">BASIS DIU Chapter</p>
-                                    <p class="text-sm text-gray-500">Executive Committee Member</p>
-                                    <p class="text-sm text-gray-500">Dec 2021 - Dec 2022</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">STEM Club Bangladesh</p>
-                                    <p class="text-sm text-gray-500">Executive Committee Member</p>
-                                    <p class="text-sm text-gray-500">2020 - 2022</p>
-                                </div>
-                            </li>
-
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Japan Bangladesh Robotics & Advanced Technology
-                                        Research Center (JBRATRC)</p>
-                                    <p class="text-sm text-gray-500">Asst. Technical Planning Director</p>
-                                    <p class="text-sm text-gray-500">May 2018 - June 2020</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-
-
-
-
-                </div>
-
-                <!-- Right Column: Job Experience & Internships -->
-                <div class="space-y-10">
-                    <!-- Job Experience -->
-                    <div>
-                        <h3 class="text-2xl font-semibold text-gray-200 mb-4">💼 Job Experience</h3>
-                        <ul class="space-y-6 text-gray-400">
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Research Assistant (Embedded System Engineer)
-                                    </p>
-                                    <p class="text-sm text-gray-500">Qatar University, Dpt. of Electrical Enginnering,
-                                        Doha, Qatar</p>
-                                    <p class="text-sm text-gray-500">Sept, 2024 – Present</p>
-                                    <ul class="list-disc list-inside ml-5 text-gray-500">
-                                        <li> MME04-0607-230060, “Concept Design and Validation of an Energy-efficient
-                                            Clear Solar Glass Greenhouse for Higher Food Production in Arid Climate of
-                                            Qatar”, $500,000 USD, 2024 -2026.</li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Engineer Level-2 (Firmware)</p>
-                                    <p class="text-sm text-gray-500">Datasoft Manufacturing & Assembly Inc. Ltd (DMA),
-                                        Dhaka, Bangladesh</p>
-                                    <p class="text-sm text-gray-500">May, 2022 – Aug 2024 (Full Time)</p>
-                                    <ul class="list-disc list-inside ml-5 text-gray-500">
-                                        <li>Designed and developed firmware for IoT-based system automation,
-                                            agricultural monitoring, and vessel tracking devices.</li>
-                                        <li>Assisted in circuit design and prototyping.</li>
-                                        <li>Prepared technical documentation based on project specifications and client
-                                            requirements.</li>
-                                        <li>Contributed to major projects: Security System, MoreFish, Jahaji, and AMR.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Research & Development Engineer</p>
-                                    <p class="text-sm text-gray-500">ANTT Robotics Ltd, Dhaka, Bangladesh</p>
-                                    <p class="text-sm text-gray-500">Sept, 2019 – May, 2022 (Full Time)</p>
-                                    <ul class="list-disc list-inside ml-5 text-gray-500">
-                                        <li>Designed and developed firmware for Edubot, School of Block, ANT Robo, and
-                                            Edubot Earth.</li>
-                                        <li>Contributed to open-source projects, including iotsnacksbox library.</li>
-                                        <li>Utilized 2D/3D design and printing for prototyping and product development.
-                                        </li>
-                                        <li>Created and developed IoT & robotics-based education curriculum.</li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Robotics Trainer & Curriculum Developer</p>
-                                    <p class="text-sm text-gray-500">Robo Lab BD, Dhaka, Bangladesh</p>
-                                    <p class="text-sm text-gray-500">Nov 2020 – Nov 2021 (Part Time)</p>
-                                    <ul class="list-disc list-inside ml-5 text-gray-500">
-                                        <li>Conducted hands-on robotics training for students of various levels.</li>
-                                        <li>Developed practical and engaging robotics education materials.</li>
-                                    </ul>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-
-
-                    <!-- Internships -->
-                    <div>
-                        <h3 class="text-2xl font-semibold text-gray-200 mb-4">🧪 Internships</h3>
-                        <ul class="space-y-4 list-disc list-inside text-gray-400">
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Internship Trainee</p>
-                                    <p class="text-sm text-gray-500">Ai Robotics Asia, Dhaka, Bangladesh</p>
-                                    <p class="text-sm text-gray-500">Feb 2019 - July 2019</p>
-                                    <ul class="list-disc list-inside ml-5 text-gray-500">
-                                        <li>Hands-on training in robotics and automation systems development.</li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mt-1 mr-2 text-blue-400">•</span>
-                                <div>
-                                    <p class="font-medium text-gray-300">Internship Trainee</p>
-                                    <p class="text-sm text-gray-500">Rainbow Automation Ltd., Dhaka, Bangladesh</p>
-                                    <p class="text-sm text-gray-500">Feb 2019 to July 2019</p>
-                                    <ul class="list-disc list-inside ml-5 text-gray-500">
-                                        <li>Exposure to automation technologies and embedded system design.</li>
-                                    </ul>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section id="achievements" class="py-20 bg-gray-800">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-3xl font-bold text-center text-white mb-12">Achievements</h2>
-
-            <p class="text-center text-gray-300 mb-10 font-semibold">Participated in 20+ competitions and received 3
-                research grants.</p>
-
-            <div class="grid md:grid-cols-2 gap-10">
-                <!-- Notable Awards -->
-                <div class="bg-gray-900 p-6 rounded-xl shadow hover:shadow-lg transition">
-                    <h3 class="text-xl font-semibold text-gray-200 mb-4">🏆 Notable Awards</h3>
-                    <ul class="list-disc list-inside text-gray-400 space-y-2">
-                        <li><strong>NASA Space Apps Challenge 2022</strong> – Runner up</li>
-                        <li><strong>Banglalink SDG Hackathon ”Code for a Cause 2.0”</strong> – 1st Runner up</li>
-                        <li><strong>Banglalink IT Incubator 2020</strong> – Top 5</li>
-                        <li><strong>In Search of Inventor 2019</strong> – Top 7</li>
-                        <li><strong>NASA Space Apps Challenge 2019</strong> – Champion & Global Nominee</li>
-                        <li><strong>NASA Space Apps Challenge 2019</strong> – Runner-up & Global Nominee</li>
-                        <li><strong>Skill Competition 2018</strong> – Champion</li>
-                        <li><strong>NASA Space Apps Challenge 2018</strong> – Champion</li>
-                        <li><strong>Cumilla University Science Festival 2018</strong> – Champion</li>
-                        <li><strong>13th Bangladesh Astro-Olympiad 2018</strong> – Regional Winner</li>
-                        <li><strong>Skill Competition 2018</strong> – Regional Champion</li>
-                        <li><strong>Skill Competition 2017</strong> – Regional Runner-up</li>
-                    </ul>
-                    <p class="mt-4 italic text-gray-500">Journey Was Begun Here...</p>
-                </div>
-
-                <!-- Research Grants -->
-                <div class="bg-gray-900 p-6 rounded-xl shadow hover:shadow-lg transition">
-                    <h3 class="text-xl font-semibold text-gray-200 mb-4">🎓 Research Grants</h3>
-
-                    <ul class="list-disc list-inside text-gray-400 space-y-4">
-                        <li>
-                            <strong>ICT Innovation Grant 2020</strong> - Bangladesh ICT Division<br>
-                            Project: Virtual Hardware Lab (Ongoing) — <span class="font-semibold">$4700</span>
-                        </li>
-                        <li>
-                            <strong>ICT Special Grant 2019</strong> - Bangladesh ICT Division<br>
-                            Project: Green Source — <span class="font-semibold">$4700</span>
-                        </li>
-                        <li>
-                            <strong>ICT Innovation Grant 2018</strong> - Bangladesh ICT Division<br>
-                            Project: Research Assistant Robot — <span class="font-semibold">$5800</span>
+                    <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Patent</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-emerald-500/20 text-emerald-300 border-emerald-500/40">PCT / WIPO</span>
+                                <span class="text-sm text-gray-400">Published 2 Feb 2023</span>
+                            </div>
+                            <p class="mt-2 text-lg font-semibold text-white">Educational Robot Learning System</p>
+                            <p class="mt-1 text-sm text-gray-300">U. T. I. Rouf, N. Ahmad, T. Ahommed, A. Islam, R. U. Bhuiyan, <span class="text-white font-semibold underline decoration-blue-400/60 underline-offset-2">Jahidul Islam</span>, M. T. Islam</p>
+                            <p class="mt-1 text-sm text-gray-400">Applicant: ANTT Robotics Ltd · WO/2023/008591 · PCT/KR2021/009613</p>
+                            <a href="https://patents.google.com/patent/WO2023008591A1/en" target="_blank"
+                                class="mt-2 inline-block text-sm text-blue-400 hover:underline">View patent →</a>
                         </li>
                     </ul>
-                    <p class="mt-4 italic text-gray-500">Journey Was Begun Here...</p>
+
+                    <h3 class="mt-10 mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Book chapter</h3>
+                    <ol class="space-y-4">
+                        <li class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-orange-500/20 text-orange-300 border-orange-500/40">Springer</span>
+                                <span class="text-sm text-gray-400">2024</span>
+                            </div>
+                            <p class="mt-2 text-lg font-semibold text-white">Development of Low Cost, Automated Digital Microscopes Allowing Rapid Whole Slide Imaging for Detecting Malaria</p>
+                            <p class="mt-1 text-sm text-gray-300">M. S. B. Islam, <span class="text-white font-semibold underline decoration-blue-400/60 underline-offset-2">Jahidul Islam</span>, M. S. Islam, M. S. I. Sumon, M. Nahiduzzaman, M. Murugappan, A. Hasan, M. E. H. Chowdhury</p>
+                            <p class="mt-1 text-sm text-gray-400">In <em>Surveillance, Prevention, and Control of Infectious Diseases: An AI Perspective</em>, Springer Nature, pp. 73–96</p>
+                            <a href="https://doi.org/10.1007/978-3-031-59967-5_4" target="_blank"
+                                class="mt-2 inline-block text-sm text-blue-400 hover:underline">DOI: 10.1007/978-3-031-59967-5_4 →</a>
+                        </li>
+                    </ol>
+
+                    <h3 class="mt-10 mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Conference papers</h3>
+                    <ol class="space-y-4">
+                        <li class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-blue-500/20 text-blue-300 border-blue-500/40">IEEE</span>
+                                <span class="text-sm text-gray-400">2021</span>
+                            </div>
+                            <p class="mt-2 text-lg font-semibold text-white">Deep Learning Based Smart Parking for a Metropolitan Area</p>
+                            <p class="mt-1 text-sm text-gray-300">M. I. Iqbal, M. I. Leon, N. H. Tonmoy, <span class="text-white font-semibold underline decoration-blue-400/60 underline-offset-2">Jahidul Islam</span>, A. Ghosh</p>
+                            <p class="mt-1 text-sm text-gray-400"><em>2021 IEEE Region 10 Symposium (TENSYMP)</em>, pp. 1–5</p>
+                            <a href="https://doi.org/10.1109/TENSYMP52854.2021.9550904" target="_blank"
+                                class="mt-2 inline-block text-sm text-blue-400 hover:underline">DOI: 10.1109/TENSYMP52854.2021.9550904 →</a>
+                        </li>
+                        <li class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-blue-500/20 text-blue-300 border-blue-500/40">IEEE</span>
+                                <span class="text-sm text-gray-400">2020 · First author</span>
+                            </div>
+                            <p class="mt-2 text-lg font-semibold text-white">Integration of Home Assistance with a Gesture Controlled Robotic Arm</p>
+                            <p class="mt-1 text-sm text-gray-300"><span class="text-white font-semibold underline decoration-blue-400/60 underline-offset-2">Jahidul Islam</span>, A. Ghosh, M. I. Iqbal, S. Meem, N. Ahmad</p>
+                            <p class="mt-1 text-sm text-gray-400"><em>2020 IEEE Region 10 Symposium (TENSYMP)</em>, pp. 266–270</p>
+                            <a href="https://doi.org/10.1109/TENSYMP50017.2020.9230893" target="_blank"
+                                class="mt-2 inline-block text-sm text-blue-400 hover:underline">DOI: 10.1109/TENSYMP50017.2020.9230893 →</a>
+                        </li>
+                    </ol>
+
+                    <!-- Manuscripts — set the status (In preparation / Submitted / Under review) and uncomment
+                    <h3 class="mt-10 mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Manuscripts</h3>
+                    <ol class="space-y-4">
+                        <li class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                            <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-yellow-500/20 text-yellow-300 border-yellow-500/40">STATUS</span>
+                            <p class="mt-2 text-lg font-semibold text-white">IntraBurn: A Closed-Loop Multi-Patient Gravity Infusion System for Urine-Output-Guided Burn Resuscitation</p>
+                            <p class="mt-1 text-sm text-gray-300"><span class="text-white font-semibold underline decoration-blue-400/60 underline-offset-2">Jahidul Islam</span>, M. H. Nabir, M. E. H. Chowdhury</p>
+                            <p class="mt-1 text-sm text-gray-400"><em>IEEE Journal of Translational Engineering in Health and Medicine</em></p>
+                        </li>
+                    </ol>
+                    -->
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Project Section -->
-    <section id="projects" class="py-20 bg-gray-900">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-3xl font-bold text-white text-center mb-12">Latest Research & Projects</h2>
-            <p class="text-center text-gray-300 mb-10 font-semibold">Developed 5 market-ready products and secured 1
-                patent. Contributed to 9 national research grants and 2 international research grants. </p>
+        <!-- Skills -->
+        <section id="skills" class="bg-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+                <h2 class="text-2xl font-bold text-white text-center mb-8">Technical Skills</h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">Greenhouse</h3>
-                            <h4>Qatar University - Research Project</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                MME04-0607-230060, “Concept Design and Validation of an Energy-efficient Clear Solar
-                                Glass Greenhouse for Higher Food Production in Arid Climate of Qatar”, $500,000 USD,
-                                2024 -2026.
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
+                <dl class="divide-y divide-slate-700">
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">Programming</dt>
+                        <dd class="sm:col-span-2">C, C++, Python, Web (Flask, HTML, CSS, JavaScript)</dd>
                     </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <!-- <img src="/assets/projects/morefish.png" alt="Edubot Batman"
-                            class="w-full h-full object-cover" /> -->
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">Microcontrollers &amp; Boards</dt>
+                        <dd class="sm:col-span-2">STM32, ESP32, ESP32-CAM, ESP8266, A9G, Arduino, Raspberry Pi</dd>
                     </div>
-                </div>
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">IntraBurn</h3>
-                            <h4>Qatar University - Research Project</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                -_-
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">OS, SDKs &amp; Frameworks</dt>
+                        <dd class="sm:col-span-2">FreeRTOS, ESP-IDF, A9G SDK, Arduino, ROS 2, ArduPilot</dd>
                     </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <!-- <img src="/assets/projects/iv2.png" alt="Edubot Batman" class="w-full h-full object-cover" /> -->
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">Communication Protocols</dt>
+                        <dd class="sm:col-span-2">I2C, SPI, UART, Modbus · WiFi, Bluetooth / BLE, LoRa, GSM 2G/3G, RF (433 MHz, 2.4 GHz) · MQTT, HTTP, FTP, OTA</dd>
                     </div>
-                </div>
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">MoreFish</h3>
-                            <h4>Datasoft - Product</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Developed and implemented a solar-powered, GSM-based IoT device for real-time water
-                                quality monitoring in
-                                pisciculture environments. The system collects data from various water sensors and
-                                transmits it to a central server
-                                for analysis.
-                                Based on the detected parameters, server provides actionable insights to users, enabling
-                                timely interventions to
-                                maintain
-                                optimal water conditions. This system has demonstrated 15–25% reduction in feed costs by
-                                improving water quality.
-                                Currently
-                                operational in 15 fish farms.
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">Robotics &amp; UAV</dt>
+                        <dd class="sm:col-span-2">Gazebo, MAVLink, QGroundControl, SITL, custom ground control station (GCS)</dd>
                     </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/morefish.png" alt="Edubot Batman"
-                            class="w-full h-full object-cover" />
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">Hardware Design</dt>
+                        <dd class="sm:col-span-2">PCB design (EasyEDA), circuit simulation (Proteus), prototyping, sensor &amp; actuator integration</dd>
                     </div>
-                </div>
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">DMA Sentry System</h3>
-                            <h4>Datasoft - Product</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Designed and implemented a wireless sensor-based IoT gateway solution using both WiFi
-                                and GSM
-                                connectivity. The system can detects intrusions, identifies their type, and send
-                                real-time alerts, including
-                                location to a central server. It triggers an audible alarm for a few minutes and
-                                supports auto-disarming, both autonomously and via remote
-                                commands from server administrators during non-operational hours. The gateway features
-                                adaptive network switching
-                                between WiFi and GSM based on signal strength to ensure uninterrupted communication
-                                without losing data.
-
-                                Currently deployed in every Super Shop of Shwapno across 800+ units spanning 64
-                                districts of Bangladesh.
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">CAD &amp; Fabrication</dt>
+                        <dd class="sm:col-span-2">Fusion 360, Shapr3D, 3D printing, laser cutting</dd>
                     </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <!-- <img src="/assets/projects/morefish.png" alt="Edubot Batman"
-                            class="w-full h-full object-cover" /> -->
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">Tools &amp; Other</dt>
+                        <dd class="sm:col-span-2">Git/GitHub, Linux, technical documentation, component &amp; raw-material sourcing</dd>
                     </div>
-                </div>
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">AMR (Automated Meter Reading)</h3>
-                            <h4>Datasoft - Product</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Designed and developed a GSM-based system to automate water meter readings
-                                system without modifying existing analog meters like a plug-and-play solution. The
-                                device collects daily water usage
-                                data, stores it locally for a week, and then transmits the information to a central
-                                server for billing. It also supports
-                                on-demand respond and remote configuration without any on-site access. Deployed in Dhaka
-                                WASA 100+ units.
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
+                    <div class="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="font-semibold text-white">Languages</dt>
+                        <dd class="sm:col-span-2">Bangla (native), English</dd>
                     </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/amr.png" alt="Edubot Batman" class="w-full h-full object-cover" />
-                    </div>
-                </div>
-
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">Jahaji (Ship Tracking System)</h3>
-                            <h4>Datasoft - Product</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Designed and implemented a GSM based dual cascade SIM eanable real time IoT Ship
-                                Tracking system. It Send
-                                Location, SOS, Speed, Battery Status, Network Strength, Satellite count. It was LOS and
-                                AES enabled Device. deployed
-                                as a pilot project in different types of ships.
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
-                    </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/jahaji2.jpg" alt="Edubot Batman"
-                            class="w-full h-full object-cover" />
-                    </div>
-                </div>
-
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">Edubot</h3>
-                            <h4>ANTT - Product</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Description
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
-                    </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/edubot2.png" alt="Edubot Batman" class="w-80 h-full object-cover" />
-                    </div>
-                </div>
-
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">Virtual Hardware Lab</h3>
-                            <h4>Personal Research Project</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Description
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
-                    </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/vhl.jpeg" alt="Edubot Batman" class="w-full h-full object-cover" />
-                    </div>
-                </div>
-
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">Green Source</h3>
-                            <h4>Personal Research Project</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Description
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
-                    </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/gs.jpg" alt="Edubot Batman" class="w-full h-full object-cover" />
-                    </div>
-                </div>
-
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">Maysha</h3>
-                            <h4>ANTT - Product</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Description
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
-                    </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/maysha2.png" alt="Edubot Batman"
-                            class="w-full h-full object-cover" />
-                    </div>
-                </div>
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">School of Block</h3>
-                            <h4>ANTT - Product</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Description
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
-                    </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/sob7.png" alt="Edubot Batman" class="w-full h-full object-cover" />
-                    </div>
-                </div>
-
-                <!-- Project Card -->
-                <div class="flex bg-gray-800 rounded-lg shadow overflow-hidden h-auto">
-                    <!-- Content Left -->
-                    <div class="w-7/12 p-5 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2 text-white">Erix</h3>
-                            <h4>Project</h4>
-                            <div
-                                class="text-gray-400 text-sm overflow-hidden transition-all duration-300 max-h-[72px] description">
-                                Description
-                            </div>
-                            <button class="text-blue-400 hover:underline text-sm mt-2 hidden see-more">See More</button>
-                        </div>
-                    </div>
-
-                    <!-- Image Right -->
-                    <div class="w-5/12">
-                        <img src="/assets/projects/erix.png" alt="Edubot Batman" class="w-full h-full object-cover" />
-                    </div>
-                </div>
-
-
-
+                </dl>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <!-- Achievements -->
+        <section id="achievements" class="bg-gray-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+                <h2 class="text-2xl font-bold text-white text-center mb-2">Achievements</h2>
+                <p class="text-gray-400 text-center mb-8">Participated in 20+ competitions and received 3 research grants.</p>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-4 bg-gray-800">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold text-white mb-1">Get in Touch</h2>
-            <p class="text-gray-400 mb-7 text-lg">Whether you have a project in mind, a question, or just want to
-                connect — feel free to reach out.</p>
+                <!-- Awards & Competitions -->
+                <div class="bg-gray-900 p-5 rounded-xl border border-gray-700">
+                    <h3 class="text-lg font-semibold text-white">Awards &amp; Competitions</h3>
+                    <p class="text-sm text-gray-400 mb-3">Selected results from 20+ national and international
+                        competitions.</p>
+                    <ul class="md:columns-2 md:gap-8 border-t border-gray-700">
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2022</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">NASA Space Apps Challenge</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-gray-300/20 text-gray-200 border-gray-400/40">Runner-up</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2020</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">Banglalink SDG Hackathon “Code for a Cause 2.0”</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-gray-300/20 text-gray-200 border-gray-400/40">1st Runner-up</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2020</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">Banglalink IT Incubator</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-blue-500/20 text-blue-300 border-blue-500/40">Top 5</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2019</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">NASA Space Apps Challenge</p>
+                                <p class="text-sm text-gray-400">Project: Green Source</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-yellow-500/20 text-yellow-300 border-yellow-500/40">Champion</span><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-emerald-500/20 text-emerald-300 border-emerald-500/40">Global Nominee</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2019</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">NASA Space Apps Challenge</p>
+                                <p class="text-sm text-gray-400">Project: Cleaner X</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-gray-300/20 text-gray-200 border-gray-400/40">Runner-up</span><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-emerald-500/20 text-emerald-300 border-emerald-500/40">Global Nominee</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2019</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">In Search of Inventor</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-blue-500/20 text-blue-300 border-blue-500/40">Top 7</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2018</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">NASA Space Apps Challenge</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-yellow-500/20 text-yellow-300 border-yellow-500/40">Champion</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2018</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">Skill Competition</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-yellow-500/20 text-yellow-300 border-yellow-500/40">Champion</span><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-blue-500/20 text-blue-300 border-blue-500/40">Regional Champion</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2018</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">Cumilla University Science Festival</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-yellow-500/20 text-yellow-300 border-yellow-500/40">Champion</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2018</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">13th Bangladesh Astro-Olympiad</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-blue-500/20 text-blue-300 border-blue-500/40">Regional Winner</span></div>
+                        </li>
+                        <li class="py-2 flex items-center gap-3 border-b border-gray-700/60 text-sm break-inside-avoid">
+                            <span class="text-sm text-gray-400 w-10 shrink-0">2017</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">Skill Competition</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0"><span class="px-1.5 py-0.5 rounded border text-xs font-semibold whitespace-nowrap bg-blue-500/20 text-blue-300 border-blue-500/40">Regional Runner-up</span></div>
+                        </li>
+                    </ul>
+                </div>
 
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 text-left">
-                <!-- Email -->
-                <div class="flex items-center gap-4 text-gray-300">
-                    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M16 12H8m8 0H8m8 0H8m2 4h4m1.5 5h-11A2.5 2.5 0 012 18.5v-13A2.5 2.5 0 014.5 3h15A2.5 2.5 0 0122 5.5v13a2.5 2.5 0 01-2.5 2.5z" />
-                    </svg>
-                    <a href="mailto:jahidulislamrahat97@gmail.com" class="hover:underline hover:text-blue-400">
+                <div class="mt-6 grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700">
+                        <h3 class="text-lg font-semibold text-white mb-4">Research Grants</h3>
+                        <ul class="space-y-4 text-sm">
+                            <li>
+                                <p class="font-medium text-white">ICT Innovation Grant 2020 — USD 4,700</p>
+                                <p class="text-gray-400">Bangladesh ICT Division · Virtual Hardware Lab</p>
+                            </li>
+                            <li>
+                                <p class="font-medium text-white">ICT Special Grant 2019 — USD 4,700</p>
+                                <p class="text-gray-400">Bangladesh ICT Division · Green Source</p>
+                            </li>
+                            <li>
+                                <p class="font-medium text-white">ICT Innovation Grant 2018 — USD 5,800</p>
+                                <p class="text-gray-400">Bangladesh ICT Division · Research Assistant Robot</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Leadership -->
+                <div class="bg-gray-900 p-6 rounded-xl border border-gray-700">
+                    <h3 class="text-lg font-semibold text-white mb-4">Leadership &amp; Activities</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li>
+                            <p class="font-medium text-white">Science &amp; Technology Secretary</p>
+                            <p class="text-gray-400">Novodhara Library and Cultural Center · 2020 – Present</p>
+                        </li>
+                        <li>
+                            <p class="font-medium text-white">Executive Committee Member</p>
+                            <p class="text-gray-400">BASIS DIU Chapter · Dec 2021 – Dec 2022</p>
+                        </li>
+                        <li>
+                            <p class="font-medium text-white">Executive Committee Member</p>
+                            <p class="text-gray-400">STEM Club Bangladesh · 2020 – 2022</p>
+                        </li>
+                        <li>
+                            <p class="font-medium text-white">Asst. Technical Planning Director</p>
+                            <p class="text-gray-400">Japan Bangladesh Robotics &amp; Advanced Technology Research
+                                Center · May 2018 – Jun 2020</p>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teaching & Mentoring -->
+        <section id="mentoring" class="bg-slate-900">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+                <h2 class="text-2xl font-bold text-white text-center mb-8">Teaching &amp; Mentoring</h2>
+
+                <!-- Robotics olympiad mentoring -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <h3 class="text-lg font-semibold text-white">International Robotics Olympiad Mentor</h3>
+                    <p class="text-sm text-blue-400 mb-3">Mentored school student teams · 2019 – 2023</p>
+                    <p class="text-sm leading-relaxed">Mentored students and teams for international robotics
+                        competitions, covering robot design, programming and competition strategy. Teams won
+                        <span class="text-white font-medium">1 gold, 2 silver and 2 bronze medals</span>.</p>
+                    <ul class="mt-4 divide-y divide-slate-700 border-t border-slate-700">
+                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2023</span>
+                            <div class="flex-1">
+                                <p class="font-medium text-white">World Robot Olympiad (WRO) — International Final</p>
+                                <p class="text-sm text-gray-400">Panama City, Panama · Future Innovators (Senior) · Team Robonium Bangladesh</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="text-sm text-gray-300">5th Place</span> <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-gray-300/20 text-gray-200 border-gray-400/40">Silver</span></div>
+                        </li>
+                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2023</span>
+                            <div class="flex-1">
+                                <p class="font-medium text-white">24th International Robot Olympiad (IRO)</p>
+                                <p class="text-sm text-gray-400">Phuket, Thailand · Robot in Movie (Challenge Group) · Team RoboTigers</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded border text-xs font-semibold bg-orange-700/30 text-orange-300 border-orange-600/40">Bronze</span></div>
+                        </li>
+                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2020</span>
+                            <div class="flex-1">
+                                <p class="font-medium text-white">22nd International Robot Olympiad (IRO)</p>
+                                <p class="text-sm text-gray-400">Online · Daegu, South Korea · Robot in Movie · Team RoboTigers</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded border text-xs font-semibold bg-yellow-500/20 text-yellow-300 border-yellow-500/40">Gold</span></div>
+                        </li>
+                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2020</span>
+                            <div class="flex-1">
+                                <p class="font-medium text-white">22nd International Robot Olympiad (IRO)</p>
+                                <p class="text-sm text-gray-400">Online · Daegu, South Korea · Creative Category · Team RoboTigers</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded border text-xs font-semibold bg-gray-300/20 text-gray-200 border-gray-400/40">Silver</span></div>
+                        </li>
+                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2019</span>
+                            <div class="flex-1">
+                                <p class="font-medium text-white">International Robot D Challenge</p>
+                                <p class="text-sm text-gray-400">South Korea · Robot in Movie</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded border text-xs font-semibold bg-orange-700/30 text-orange-300 border-orange-600/40">Bronze</span></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                        <h3 class="text-lg font-semibold text-white">Senior Design Project Mentoring</h3>
+                        <p class="text-sm text-blue-400 mb-3">Qatar University · Department of Electrical Engineering
+                        </p>
+                        <p class="text-sm leading-relaxed">Co-mentored 4 undergraduate Senior Design Project (thesis)
+                            groups under faculty supervision, guiding students through system design, embedded
+                            hardware and firmware development, prototyping and testing.</p>
+                        <!-- Add project titles / years here if you want:
+                        <ul class="mt-3 list-disc ml-5 text-sm space-y-1"><li>...</li></ul> -->
+                    </div>
+
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                        <h3 class="text-lg font-semibold text-white">Robotics Workshops</h3>
+                        <p class="text-sm text-blue-400 mb-3">Universities, colleges &amp; schools</p>
+                        <p class="text-sm leading-relaxed">Conducted hands-on robotics workshops introducing students to
+                            robotics, embedded systems and IoT, including at:</p>
+                        <ul class="mt-3 list-disc ml-5 text-sm space-y-1">
+                            <li>Dhaka International University, Dhaka</li>
+                            <li>BRAC University, Dhaka</li>
+                            <li>Bangladesh University of Business and Technology (BUBT), Dhaka</li>
+                            <li>Begum Rokeya University, Rangpur</li>
+                            <li>Cantonment Public School and College, Rangpur</li>
+                        </ul>
+                        <p class="mt-3 text-sm text-gray-400">…and various other schools, colleges and institutions
+                            across Bangladesh.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="bg-gray-950">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 text-center">
+                <h2 class="text-2xl font-bold text-white text-center mb-2">Contact</h2>
+                <p class="text-gray-400 mb-8">Open to Master's / PhD positions and engineering roles. Feel free to
+                    reach out.</p>
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                    <a href="mailto:jahidulislamrahat97@gmail.com"
+                        class="flex items-center gap-2 hover:text-white hover:underline">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 7l9 6 9-6M4.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5v-11A1.5 1.5 0 014.5 5z" />
+                        </svg>
                         jahidulislamrahat97@gmail.com
                     </a>
-                </div>
-
-                <!-- LinkedIn -->
-                <div class="flex items-center gap-4 text-gray-300">
-                    <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                        <path
-                            d="M19 0h-14c-2.75 0-5 2.25-5 5v14c0 2.75 2.25 5 5 5h14c2.75 0 5-2.25 5-5v-14c0-2.75-2.25-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.25c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.25h-3v-4.75c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.83h-3v-9h2.88v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.6v4.71z" />
-                    </svg>
                     <a href="https://linkedin.com/in/jahidul-islam-rahat/" target="_blank"
-                        class="hover:underline hover:text-blue-400">
+                        class="flex items-center gap-2 hover:text-white hover:underline">
+                        <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.75 0-5 2.25-5 5v14c0 2.75 2.25 5 5 5h14c2.75 0 5-2.25 5-5v-14c0-2.75-2.25-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.25c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.25h-3v-4.75c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.83h-3v-9h2.88v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.6v4.71z" />
+                        </svg>
                         linkedin.com/in/jahidul-islam-rahat
                     </a>
                 </div>
-
-                <!-- GitHub -->
-                <div class="flex items-center gap-4 text-gray-300">
-                    <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                        <path fill-rule="evenodd"
-                            d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.21 11.45c.6.11.82-.26.82-.58v-2.17c-3.34.72-4.04-1.61-4.04-1.61-.54-1.36-1.33-1.72-1.33-1.72-1.09-.74.08-.73.08-.73 1.2.09 1.83 1.23 1.83 1.23 1.07 1.84 2.81 1.31 3.5 1.01.11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.91 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.51.12-3.15 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.64.24 2.85.12 3.15.77.84 1.24 1.91 1.24 3.22 0 4.59-2.81 5.61-5.49 5.9.43.37.81 1.1.81 2.22v3.3c0 .32.22.7.83.58A12.01 12.01 0 0024 12c0-6.63-5.37-12-12-12z"
-                            clip-rule="evenodd" />
-                    </svg>
-                    <a href="https://github.com/yourgithub" target="_blank" class="hover:underline hover:text-blue-400">
-                        github.com/yourgithub
-                    </a>
-                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-
-    <!-- Footer -->
-    <footer class="py-1 bg-gray-900 text-center text-gray-500">
-        © 2025 Jahidul Islam Rahat. All rights reserved.
+    <footer class="py-4 bg-gray-950 border-t border-gray-800 text-center text-sm text-gray-400">
+        © 2026 Jahidul Islam Rahat · Last updated October 2026
     </footer>
+
+    <!-- Full-view image lightbox -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
+        <img id="lb-img" src="" alt="" class="max-w-full max-h-full object-contain" />
+        <button type="button" id="lb-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white text-2xl hover:bg-white/20" aria-label="Close">&times;</button>
+        <button type="button" id="lb-prev" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 text-white text-2xl hover:bg-white/20" aria-label="Previous photo">&#8249;</button>
+        <button type="button" id="lb-next" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 text-white text-2xl hover:bg-white/20" aria-label="Next photo">&#8250;</button>
+        <span id="lb-count" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-white/10 text-sm text-white"></span>
+    </div>
+
     <script>
-        document.querySelectorAll('.description').forEach((desc, index) => {
-            const seeMoreBtn = desc.parentElement.querySelector('.see-more');
-            const originalHeight = desc.scrollHeight;
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const lbCount = document.getElementById('lb-count');
+        let lbCarousel = null;
 
-            // Only show button if content is too long
-            if (originalHeight > 72) {
-                seeMoreBtn.classList.remove('hidden');
-
-                let expanded = false;
-
-                seeMoreBtn.addEventListener('click', () => {
-                    expanded = !expanded;
-                    desc.style.maxHeight = expanded ? originalHeight + 'px' : '72px';
-                    seeMoreBtn.textContent = expanded ? 'See Less' : 'See More';
-                });
+        document.querySelectorAll('.carousel').forEach(c => {
+            const srcs = c.dataset.srcs.split(',');
+            const img = c.querySelector('img');
+            const count = c.querySelector('.count');
+            c.index = 0;
+            c.srcs = srcs;
+            c.show = n => {
+                c.index = (n + srcs.length) % srcs.length;
+                img.src = srcs[c.index];
+                if (count) count.textContent = (c.index + 1) + ' / ' + srcs.length;
+            };
+            if (srcs.length > 1) {
+                c.querySelector('.prev').addEventListener('click', () => c.show(c.index - 1));
+                c.querySelector('.next').addEventListener('click', () => c.show(c.index + 1));
             }
+            c.querySelector('.expand').addEventListener('click', () => openLightbox(c));
         });
+
+        function renderLightbox() {
+            const c = lbCarousel;
+            lbImg.src = c.srcs[c.index];
+            lbImg.alt = c.querySelector('img').alt;
+            const multi = c.srcs.length > 1;
+            document.getElementById('lb-prev').classList.toggle('hidden', !multi);
+            document.getElementById('lb-next').classList.toggle('hidden', !multi);
+            lbCount.classList.toggle('hidden', !multi);
+            lbCount.textContent = (c.index + 1) + ' / ' + c.srcs.length;
+        }
+        function openLightbox(c) {
+            lbCarousel = c;
+            renderLightbox();
+            lb.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            lb.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        function stepLightbox(d) {
+            lbCarousel.show(lbCarousel.index + d);
+            renderLightbox();
+        }
+        document.getElementById('lb-close').addEventListener('click', closeLightbox);
+        document.getElementById('lb-prev').addEventListener('click', () => stepLightbox(-1));
+        document.getElementById('lb-next').addEventListener('click', () => stepLightbox(1));
+        lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+        document.addEventListener('keydown', e => {
+            if (lb.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft' && lbCarousel.srcs.length > 1) stepLightbox(-1);
+            if (e.key === 'ArrowRight' && lbCarousel.srcs.length > 1) stepLightbox(1);
+        });
+        // Research & Projects | Patent & Publications tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        function selectTab(id) {
+            tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
+            document.querySelectorAll('[role="tabpanel"]').forEach(p => p.classList.toggle('hidden', p.id !== id));
+            if (typeof fitProjectCards === 'function') fitProjectCards();
+        }
+        tabBtns.forEach(b => b.addEventListener('click', () => selectTab(b.dataset.tab)));
+        if (location.hash === '#publications') selectTab('panel-publications');
+        // Project cards: when the text is taller than the photo beside it, clamp it and add Read more / Show less
+        function fitProjectCards() {
+            document.querySelectorAll('#projects article').forEach(art => {
+                const media = art.querySelector('.carousel, [aria-hidden="true"]');
+                const body = art.querySelector('.p-5');
+                const para = body && body.querySelector('p.mt-3.leading-relaxed');
+                if (!media || !para || art.querySelector('details')) return;
+
+                let btn = body.querySelector('.fit-toggle');
+                if (!btn) {
+                    btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'fit-toggle mt-2 text-sm text-blue-400 hover:underline';
+                    btn.addEventListener('click', () => {
+                        art.dataset.expanded = art.dataset.expanded === '1' ? '' : '1';
+                        fitProjectCards();
+                    });
+                    para.after(btn);
+                }
+
+                para.style.maxHeight = '';
+                para.style.overflow = '';
+                btn.hidden = true;
+
+                const cs = getComputedStyle(art);
+                const sideBySide = cs.display === 'flex' && cs.flexDirection.startsWith('row');
+                const lineHeight = parseFloat(getComputedStyle(para).lineHeight);
+
+                // Photo beside the text: fit the text to the photo height.
+                // Photo above the text (grid cards, phones): show up to 5 lines.
+                let fitted;
+                if (sideBySide) {
+                    const overflow = body.offsetHeight - media.offsetHeight;
+                    if (overflow <= 0) return;
+                    fitted = Math.max(lineHeight * 2, Math.floor((para.offsetHeight - overflow - 28) / lineHeight) * lineHeight);
+                } else {
+                    const maxLines = 5;
+                    if (para.offsetHeight <= lineHeight * (maxLines + 0.5)) return;
+                    fitted = lineHeight * maxLines;
+                }
+
+                btn.hidden = false;
+                if (art.dataset.expanded === '1') {
+                    btn.textContent = 'Show less ▴';
+                    return;
+                }
+                btn.textContent = 'Read more ▾';
+                para.style.maxHeight = fitted + 'px';
+                para.style.overflow = 'hidden';
+            });
+        }
+        let fitTimer;
+        window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitProjectCards, 150); });
+        window.addEventListener('load', fitProjectCards);
+        fitProjectCards();
     </script>
 
 </body>
