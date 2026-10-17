@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /PORTFOLIO_CONTENT_DRAFT.md
+
+Sitemap: https://jahidulislamrahat97.github.io/sitemap.xml

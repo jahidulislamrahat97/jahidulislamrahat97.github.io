@@ -4,20 +4,85 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jahidul Islam Rahat — Embedded Systems Engineer</title>
+    <title>Jahidul Islam Rahat — Embedded Systems &amp; UAV Researcher | Qatar University</title>
     <meta name="description"
-        content="Jahidul Islam Rahat — Embedded Systems Engineer and Research Assistant at Qatar University. Embedded systems, IoT, robotics and UAV." />
+        content="Jahidul Islam Rahat (Md Jahidul Islam) is an Embedded Systems Engineer and Research Assistant at Qatar University working on UAV navigation in GPS-denied environments, closed-loop medical devices and IoT automation for agriculture. Seeking Master's / PhD opportunities." />
+    <meta name="keywords"
+        content="Jahidul Islam Rahat, Md Jahidul Islam, embedded systems engineer, research assistant, Qatar University, UAV, drone, GPS-denied navigation, VTOL, hexacopter, IoT, robotics, firmware, FreeRTOS, ESP32, STM32, ROS 2, ArduPilot, medical device, IV infusion, burn resuscitation, hydroponics, smart greenhouse, PhD applicant" />
     <meta name="author" content="Jahidul Islam Rahat" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jahidulislamrahat97.github.io/" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
     <!-- Link previews (email, LinkedIn, WhatsApp, etc.) -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jahidul Islam Rahat — Embedded Systems Engineer" />
+    <meta property="og:title" content="Jahidul Islam Rahat — Embedded Systems &amp; UAV Researcher" />
     <meta property="og:description"
         content="Research Assistant at Qatar University. Embedded systems, IoT, robotics and UAV. Seeking Master's / PhD opportunities." />
     <meta property="og:url" content="https://jahidulislamrahat97.github.io/" />
     <meta property="og:image" content="https://jahidulislamrahat97.github.io/assets/og.jpg" />
+    <meta property="og:site_name" content="Jahidul Islam Rahat" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Structured data: helps Google show a profile result for name searches -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jahidul Islam Rahat",
+  "alternateName": [
+    "Md Jahidul Islam",
+    "Jahidul Islam"
+  ],
+  "url": "https://jahidulislamrahat97.github.io/",
+  "image": "https://jahidulislamrahat97.github.io/assets/me.jpg",
+  "email": "mailto:jahidulislamrahat97@gmail.com",
+  "jobTitle": "Research Assistant (Embedded Systems Engineer)",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Qatar University",
+    "department": {
+      "@type": "Organization",
+      "name": "Department of Electrical Engineering"
+    }
+  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Dhaka International University"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "CCN Polytechnic Institute"
+    }
+  ],
+  "knowsAbout": [
+    "Embedded Systems",
+    "Internet of Things",
+    "Robotics",
+    "UAV",
+    "Autonomous Drones",
+    "GPS-denied Navigation",
+    "Firmware Development",
+    "FreeRTOS",
+    "ESP32",
+    "STM32",
+    "ROS 2",
+    "ArduPilot",
+    "Medical Devices",
+    "Smart Agriculture",
+    "Hydroponics Automation"
+  ],
+  "sameAs": [
+    "https://linkedin.com/in/jahidul-islam-rahat/",
+    "https://scholar.google.com/citations?user=07cfG2YAAAAJ"
+  ],
+  "seeks": {
+    "@type": "Demand",
+    "description": "Master's / PhD positions and engineering roles in embedded systems, IoT, robotics and UAVs"
+  }
+}
+    </script>
 
     <!-- Styles are pre-built from index.html. After adding new Tailwind classes, rebuild with:
          npx tailwindcss@3.4.17 -i assets/css/input.css -o assets/css/tailwind.css --content index.html --minify -->
@@ -50,20 +115,6 @@
         details.more[open]>summary .less {
             display: inline;
         }
-        .tab-btn[aria-selected="true"] {
-            background: #2563eb;
-            color: #fff;
-        }
-
-        .tab-btn[aria-selected="false"] {
-            background: #1f2937;
-            color: #d1d5db;
-            border: 1px solid #374151;
-        }
-
-        .tab-btn[aria-selected="false"]:hover {
-            background: #374151;
-        }
     </style>
 </head>
 
@@ -72,29 +123,31 @@
     <!-- Navbar (fixed) -->
     <header class="fixed top-0 left-0 w-full bg-gray-800 shadow z-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
-            <a href="#about" class="text-lg sm:text-xl font-bold text-white">Jahidul Islam Rahat</a>
+            <a href="#about" class="text-lg sm:text-xl font-bold text-white whitespace-nowrap">Jahidul Islam Rahat</a>
 
-            <nav class="hidden md:flex space-x-6 text-sm">
+            <nav class="hidden lg:flex space-x-4 xl:space-x-6 text-sm whitespace-nowrap">
                 <a href="#about" class="text-gray-300 hover:text-white">About</a>
-                <a href="#experience" class="text-gray-300 hover:text-white">Experience</a>
+                <a href="#experience" class="text-gray-300 hover:text-white">Education &amp; Experience</a>
                 <a href="#projects" class="text-gray-300 hover:text-white">Projects</a>
+                <a href="#publications" class="text-gray-300 hover:text-white">Publications</a>
                 <a href="#skills" class="text-gray-300 hover:text-white">Skills</a>
                 <a href="#achievements" class="text-gray-300 hover:text-white">Achievements</a>
                 <a href="#mentoring" class="text-gray-300 hover:text-white">Mentoring</a>
                 <a href="#contact" class="text-gray-300 hover:text-white">Contact</a>
             </nav>
 
-            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white" aria-label="Open menu">
+            <button id="menu-btn" class="lg:hidden text-gray-300 hover:text-white" aria-label="Open menu">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
         </div>
 
-        <nav id="mobile-menu" class="md:hidden hidden bg-gray-800 border-t border-gray-700 px-4 pb-3">
+        <nav id="mobile-menu" class="lg:hidden hidden bg-gray-800 border-t border-gray-700 px-4 pb-3">
             <a href="#about" class="block py-2 text-gray-300 hover:text-white">About</a>
-            <a href="#experience" class="block py-2 text-gray-300 hover:text-white">Experience</a>
+            <a href="#experience" class="block py-2 text-gray-300 hover:text-white">Education &amp; Experience</a>
             <a href="#projects" class="block py-2 text-gray-300 hover:text-white">Projects</a>
+            <a href="#publications" class="block py-2 text-gray-300 hover:text-white">Publications</a>
             <a href="#skills" class="block py-2 text-gray-300 hover:text-white">Skills</a>
             <a href="#achievements" class="block py-2 text-gray-300 hover:text-white">Achievements</a>
             <a href="#mentoring" class="block py-2 text-gray-300 hover:text-white">Mentoring</a>
@@ -134,10 +187,16 @@
                             </p>
                             <p>
                                 I am currently a Research Assistant at the Department of Electrical Engineering, Qatar
-                                University. Before that, I spent nearly five years in industry as a Firmware Engineer
-                                and R&amp;D Engineer, taking embedded products from prototype to large-scale
-                                deployment, including a security system running in 800+ retail stores across
-                                Bangladesh.
+                                University. Before that, I spent nearly five years in industry as an Embedded Systems Engineer and R&amp;D Engineer, taking embedded products from prototype to large-scale
+                                deployment, including a security system running in 800+ retail stores across Bangladesh, and secured one international patent.
+                            </p>
+                            <p>
+                                My research interest lies in autonomous and embedded systems that operate reliably in
+                                real-world conditions. In particular, I am interested in vision-based navigation for UAVs
+                                in GPS-denied environments, closed-loop embedded systems for medical applications, and
+                                IoT-driven automation for sustainable agriculture. Through graduate research, I aim to
+                                develop intelligent systems that bridge embedded hardware, control and software, moving
+                                ideas from the lab into practical, deployable solutions.
                             </p>
                             <p>
                                 I hold a B.Sc. in Computer Science and Engineering and a Diploma in Electrical
@@ -163,8 +222,11 @@
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.75 0-5 2.25-5 5v14c0 2.75 2.25 5 5 5h14c2.75 0 5-2.25 5-5v-14c0-2.75-2.25-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.25c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.25h-3v-4.75c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.83h-3v-9h2.88v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.6v4.71z" /></svg>
                                 LinkedIn
                             </a>
-                            <!-- Google Scholar / ORCID: set your profile links and uncomment
-                            <a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-600 text-white rounded-lg hover:bg-gray-700 transition">Google Scholar</a>
+                            <a href="https://scholar.google.com/citations?user=07cfG2YAAAAJ&amp;hl=en" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-600 text-white rounded-lg hover:bg-gray-700 transition">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
+                                Google Scholar
+                            </a>
+                            <!-- ORCID: set your profile link and uncomment
                             <a href="https://orcid.org/YOUR_ORCID" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-600 text-white rounded-lg hover:bg-gray-700 transition">ORCID</a>
                             -->
                         </div>
@@ -190,8 +252,8 @@
                         <div class="text-sm text-gray-300">Patent</div>
                     </div>
                     <div class="p-4 rounded-lg bg-gray-800 border border-gray-700">
-                        <div class="text-2xl font-bold text-white">3 / 11</div>
-                        <div class="text-sm text-gray-300">Research grants won / contributed to</div>
+                        <div class="text-2xl font-bold text-white">4</div>
+                        <div class="text-sm text-gray-300">Research grants</div>
                     </div>
                 </div>
             </div>
@@ -284,7 +346,7 @@
 
                     <div class="relative">
                         <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-gray-500"></span>
-                        <h3 class="text-lg font-semibold text-white">Engineer Level-2 (Embedded Software)</h3>
+                        <h3 class="text-lg font-semibold text-white">Engineer Level-2 (Embedded System)</h3>
                         <p class="text-gray-400">Datasoft Manufacturing &amp; Assembly Ltd. (DMA) — Dhaka,
                             Bangladesh</p>
                         <p class="text-sm text-gray-400">May 2022 – Aug 2024</p>
@@ -342,18 +404,8 @@
         <!-- Projects -->
         <section id="projects" class="bg-gray-900">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-                <!-- Tabs: Research & Projects | Patent & Publications -->
-                <div class="flex flex-wrap justify-center gap-2 mb-6" role="tablist">
-                    <button type="button" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition" role="tab" data-tab="panel-projects"
-                        aria-selected="true">Research &amp; Projects</button>
-                    <button type="button" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition" role="tab" data-tab="panel-publications"
-                        aria-selected="false">Patent &amp; Publications</button>
-                </div>
-
-                <div id="panel-projects" role="tabpanel">
-                <h2 class="text-2xl font-bold text-white text-center mb-2">Research &amp; Projects</h2>
-                <p class="text-gray-400 text-center mb-8">Developed 5 market-ready products and secured 1 patent. Contributed to 9
-                    national and 2 international research grants.</p>
+                                <h2 class="text-2xl font-bold text-white text-center mb-2">Research &amp; Projects</h2>
+                <p class="text-gray-400 text-center mb-8">Developed 5 market-ready products, secured 1 patent and won 3 research grants, and currently contribute to 1 international research project.</p>
 
                 <!--
                     Project card template — copy into a group, fill in, and remove the arrows/count for a single photo.
@@ -376,8 +428,8 @@
                 <div class="space-y-6">
                     <!-- Energy-Efficient Clear Solar Glass Greenhouse -->
                     <article id="project-greenhouse" class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden md:flex md:flex-row-reverse">
-                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/greenhouse/main.jpg,assets/projects/greenhouse/1.jpg">
-                            <img src="assets/projects/greenhouse/main.jpg" alt="Multi-crop hydroponic system tested in the lab" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/greenhouse/multi-crop-hydroponic-system-lab.jpg,assets/projects/greenhouse/hydroponic-lettuce-beds.jpg" data-alts="Multi-crop hydroponic system with LED grow lights tested in the lab at Qatar University|Lettuce growing in hydroponic beds under LED grow lights">
+                            <img src="assets/projects/greenhouse/multi-crop-hydroponic-system-lab.jpg" alt="Multi-crop hydroponic system with LED grow lights tested in the lab at Qatar University" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -402,8 +454,8 @@
 
                     <!-- Autonomous Hexacopter and VTOL Drone Platforms -->
                     <article id="project-drone" class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden md:flex md:flex-row-reverse">
-                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/drone/main.jpg,assets/projects/drone/1.jpg,assets/projects/drone/2.jpg">
-                            <img src="assets/projects/drone/main.jpg" alt="Autonomous VTOL drone platform" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/drone/jahidul-islam-rahat-vtol-drone.jpg,assets/projects/drone/hexacopter-ground-control-station-field-test.jpg,assets/projects/drone/vtol-drone-top-view.jpg" data-alts="Jahidul Islam Rahat holding the autonomous VTOL drone platform|Autonomous hexacopter with laptop ground control station and telemetry antenna during field testing|Top view of the VTOL drone with four lift rotors and a pusher propeller">
+                            <img src="assets/projects/drone/jahidul-islam-rahat-vtol-drone.jpg" alt="Jahidul Islam Rahat holding the autonomous VTOL drone platform" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -426,8 +478,8 @@
 
                     <!-- IntraBurn — Closed-Loop Burn Resuscitation -->
                     <article id="project-intraburn" class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden md:flex md:flex-row-reverse">
-                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/intraburn/main.jpg,assets/projects/intraburn/1.jpg,assets/projects/intraburn/2.jpg">
-                            <img src="assets/projects/intraburn/main.jpg" alt="IntraBurn automated IV infusion system" class="w-full h-full object-cover object-[50%_78%]" loading="lazy" />
+                        <div class="carousel relative w-full h-56 md:w-72 shrink-0 md:self-start bg-gray-950" data-srcs="assets/projects/intraburn/intraburn-automated-iv-infusion-system.jpg,assets/projects/intraburn/intraburn-drip-counting-sensor.jpg,assets/projects/intraburn/intraburn-urine-output-scale.jpg" data-alts="IntraBurn automated gravity IV infusion system with bedside controller on an IV pole|IntraBurn optical drip-counting sensor clamped to an IV drip chamber|IntraBurn wireless urine output measuring scale with display">
+                            <img src="assets/projects/intraburn/intraburn-automated-iv-infusion-system.jpg" alt="IntraBurn automated gravity IV infusion system with bedside controller on an IV pole" class="w-full h-full object-cover object-[50%_78%]" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -477,8 +529,8 @@
 
                     <!-- MoreFish — Smart Water Quality Monitoring -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/morefish/main.jpg,assets/projects/morefish/1.jpg,assets/projects/morefish/2.jpg,assets/projects/morefish/3.jpg">
-                            <img src="assets/projects/morefish/main.jpg" alt="MoreFish — Water Quality Monitoring" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/morefish/morefish-solar-water-quality-monitor.jpg,assets/projects/morefish/morefish-water-quality-sensors.jpg,assets/projects/morefish/morefish-mobile-app.jpg,assets/projects/morefish/morefish-fish-farm-deployment.jpg" data-alts="MoreFish solar-powered water quality monitoring device floating in a fish pond|MoreFish water quality sensor probes|MoreFish mobile app showing live pond water quality data|Fish farm ponds where MoreFish is deployed">
+                            <img src="assets/projects/morefish/morefish-solar-water-quality-monitor.jpg" alt="MoreFish solar-powered water quality monitoring device floating in a fish pond" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -502,8 +554,8 @@
 
                     <!-- AMR — Automated Meter Reading -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/amr/main.jpg">
-                            <img src="assets/projects/amr/main.jpg" alt="AMR — Automated Meter Reading" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/amr/amr-automated-water-meter-reading-device.jpg" data-alts="AMR GSM device fitted to an existing analog water meter">
+                            <img src="assets/projects/amr/amr-automated-water-meter-reading-device.jpg" alt="AMR GSM device fitted to an existing analog water meter" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -523,8 +575,8 @@
 
                     <!-- Jahaji — Ship Tracking System -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/jahaji/main.jpg,assets/projects/jahaji/1.jpg,assets/projects/jahaji/2.jpg">
-                            <img src="assets/projects/jahaji/main.jpg" alt="Jahaji — Ship Tracking System" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/jahaji/jahaji-ship-tracker-on-vessel.jpg,assets/projects/jahaji/jahaji-ship-tracker-cabin-installation.jpg,assets/projects/jahaji/jahaji-solar-powered-installation.jpg" data-alts="Jahaji ship tracking device and antennas installed on a vessel at sunset|Jahaji ship tracker mounted inside a ship cabin|Jahaji tracker installed on a solar panel with battery and charge controller">
+                            <img src="assets/projects/jahaji/jahaji-ship-tracker-on-vessel.jpg" alt="Jahaji ship tracking device and antennas installed on a vessel at sunset" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -548,8 +600,8 @@
 
                     <!-- Edubot — Educational Robot -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/edubot/main.jpg,assets/projects/edubot/1.jpg,assets/projects/edubot/2.jpg,assets/projects/edubot/3.jpg">
-                            <img src="assets/projects/edubot/main.jpg" alt="Edubot — Educational Robot" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/edubot/jahidul-islam-rahat-edubot-and-book.jpg,assets/projects/edubot/edubot-educational-robot.jpg,assets/projects/edubot/edubot-app-screens.jpg,assets/projects/edubot/edubot-scratch-block-programming.jpg" data-alts="Jahidul Islam Rahat with the Edubot educational robot and robotics book|Edubot educational robot with ultrasonic sensor|Edubot robot with its mobile app screens|Edubot Scratch block programming interface">
+                            <img src="assets/projects/edubot/jahidul-islam-rahat-edubot-and-book.jpg" alt="Jahidul Islam Rahat with the Edubot educational robot and robotics book" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -575,8 +627,8 @@
 
                     <!-- School of Block — IoT Development Kit -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/sob/main.jpg,assets/projects/sob/1.jpg,assets/projects/sob/2.jpg,assets/projects/sob/3.jpg">
-                            <img src="assets/projects/sob/main.jpg" alt="School of Block — IoT Development Kit" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/sob/school-of-block-iot-development-board.jpg,assets/projects/sob/school-of-block-board-layout.jpg,assets/projects/sob/school-of-iot-kit-box.jpg,assets/projects/sob/school-of-block-iot-board-prototype.jpg" data-alts="School of Block IoT development board|Labelled layout of the School of Block IoT board|School of IoT development kit box|School of Block IoT board prototype">
+                            <img src="assets/projects/sob/school-of-block-iot-development-board.jpg" alt="School of Block IoT development board" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -605,8 +657,8 @@
                 <div class="grid md:grid-cols-2 gap-6 items-start">
                     <!-- Maysha — Service Robot -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/maysha/main.jpg,assets/projects/maysha/1.jpg,assets/projects/maysha/2.jpg,assets/projects/maysha/3.jpg">
-                            <img src="assets/projects/maysha/main.jpg" alt="Maysha — Service Robot" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/maysha/maysha-service-robot.jpg,assets/projects/maysha/maysha-robot-at-event.jpg,assets/projects/maysha/maysha-robot-with-guests.jpg,assets/projects/maysha/maysha-robot-side-view.jpg" data-alts="Maysha restaurant service robot holding a serving tray|Maysha service robot presented on stage at an event|Maysha service robot with guests at a launch event|Maysha service robot side view">
+                            <img src="assets/projects/maysha/maysha-service-robot.jpg" alt="Maysha restaurant service robot holding a serving tray" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -628,8 +680,8 @@
 
                     <!-- Erix — Humanoid Social Robot -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/erix/main.jpg,assets/projects/erix/1.jpg,assets/projects/erix/2.jpg,assets/projects/erix/3.jpg">
-                            <img src="assets/projects/erix/main.jpg" alt="Erix — Humanoid Social Robot" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/erix/jahidul-islam-rahat-erix-humanoid-robot.jpg,assets/projects/erix/erix-humanoid-robot-full-body.jpg,assets/projects/erix/erix-robot-arms-holding-beaker.jpg,assets/projects/erix/erix-robot-head.jpg" data-alts="Jahidul Islam Rahat with Erix, his humanoid social robot|Erix humanoid robot full body|Erix humanoid robot arms holding a test tube and beaker|Erix humanoid robot head and face">
+                            <img src="assets/projects/erix/jahidul-islam-rahat-erix-humanoid-robot.jpg" alt="Jahidul Islam Rahat with Erix, his humanoid social robot" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -658,14 +710,14 @@
 
                     <!-- Virtual Hardware Lab -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/vhl/main.jpg,assets/projects/vhl/1.jpg,assets/projects/vhl/2.jpg,assets/projects/vhl/3.jpg">
-                            <img src="assets/projects/vhl/main.jpg" alt="Virtual Hardware Lab" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/vhl/virtual-hardware-lab-modules.jpg,assets/projects/vhl/virtual-hardware-lab-setup.jpg,assets/projects/vhl/virtual-hardware-lab-test-bench.jpg" data-alts="Virtual Hardware Lab sensor and actuator modules with microcontroller boards|Virtual Hardware Lab hardware setup with sensors and boards|Virtual Hardware Lab test bench">
+                            <img src="assets/projects/vhl/virtual-hardware-lab-modules.jpg" alt="Virtual Hardware Lab sensor and actuator modules with microcontroller boards" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
                             <button type="button" class="prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Previous photo">&#8249;</button>
                             <button type="button" class="next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80" aria-label="Next photo">&#8250;</button>
-                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 4</span>
+                            <span class="count absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-xs text-white">1 / 3</span>
                         </div>
                         <div class="p-5 sm:p-6 flex-1">
                             <h3 class="text-xl font-semibold text-white">Virtual Hardware Lab</h3>
@@ -682,8 +734,8 @@
 
                     <!-- Green Source — UAV Seed-Ball Afforestation -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/greensource/main.jpg,assets/projects/greensource/1.jpg,assets/projects/greensource/2.jpg,assets/projects/greensource/3.jpg">
-                            <img src="assets/projects/greensource/main.jpg" alt="Green Source — UAV Seed-Ball Afforestation" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/greensource/green-source-seed-ball-drone.jpg,assets/projects/greensource/green-source-hexacopter.jpg,assets/projects/greensource/green-source-octocopter.jpg,assets/projects/greensource/green-source-seed-ball-dispenser.jpg" data-alts="Green Source drone with seed-ball dropping mechanism|Green Source hexacopter with seed-ball payload|Green Source octocopter platform|Green Source seed-ball dispenser mounted under the drone">
+                            <img src="assets/projects/greensource/green-source-seed-ball-drone.jpg" alt="Green Source drone with seed-ball dropping mechanism" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -707,8 +759,8 @@
 
                     <!-- RA-Bot — Research Assistant Robot -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/rabot/main.jpg,assets/projects/rabot/1.jpg,assets/projects/rabot/2.jpg,assets/projects/rabot/3.jpg">
-                            <img src="assets/projects/rabot/main.jpg" alt="RA-Bot — Research Assistant Robot" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/rabot/ra-bot-research-assistant-robotic-arm.jpg,assets/projects/rabot/ra-bot-desktop-control-software.jpg,assets/projects/rabot/ra-bot-control-board-pcb.jpg,assets/projects/rabot/ra-bot-pcb-layout.jpg" data-alts="RA-Bot 5-DOF research assistant robotic arm|RA-Bot desktop control software|RA-Bot custom control board PCB|RA-Bot control board PCB layout">
+                            <img src="assets/projects/rabot/ra-bot-research-assistant-robotic-arm.jpg" alt="RA-Bot 5-DOF research assistant robotic arm" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -732,8 +784,8 @@
 
                     <!-- Cleaner X — Autonomous Trash-Collecting Boat -->
                     <article class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col">
-                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/cleanerx/main.jpg,assets/projects/cleanerx/1.jpg,assets/projects/cleanerx/2.jpg,assets/projects/cleanerx/3.jpg">
-                            <img src="assets/projects/cleanerx/main.jpg" alt="Cleaner X — Autonomous Trash-Collecting Boat" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="carousel relative w-full h-56 shrink-0 bg-gray-950" data-srcs="assets/projects/cleanerx/cleaner-x-trash-collecting-boat.jpg,assets/projects/cleanerx/cleaner-x-app-social-network.jpg,assets/projects/cleanerx/cleaner-x-app-leaderboard.jpg,assets/projects/cleanerx/cleaner-x-app-garbage-map.jpg" data-alts="Cleaner X autonomous trash-collecting boat model|Cleaner X app social network screen|Cleaner X app contribution leaderboard|Cleaner X app global garbage map">
+                            <img src="assets/projects/cleanerx/cleaner-x-trash-collecting-boat.jpg" alt="Cleaner X autonomous trash-collecting boat model" class="w-full h-full object-cover" loading="lazy" />
                             <button type="button" class="expand absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center" aria-label="View full image">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
                             </button>
@@ -757,16 +809,18 @@
                     </article>
                 </div>
 
-            </div>
+            
 
-                <div id="panel-publications" role="tabpanel" class="hidden">
+            </div>
+        </section>
+
+        <!-- Patent & Publications -->
+        <section id="publications" class="bg-gray-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+
                     <h2 class="text-2xl font-bold text-white text-center mb-2">Patent &amp; Publications</h2>
                     <p class="text-gray-400 text-center">1 international patent application, 1 book chapter and 2 IEEE conference papers.</p>
-                    <p class="mt-1 mb-8 text-sm text-gray-300 text-center">Also:
-                        <span class="px-1.5 py-0.5 rounded border text-xs font-semibold bg-emerald-500/20 text-emerald-300 border-emerald-500/40">1 conference paper accepted</span>
-                        (to appear) and
-                        <span class="px-1.5 py-0.5 rounded border text-xs font-semibold bg-yellow-500/20 text-yellow-300 border-yellow-500/40">1 journal article under review</span>.
-                    </p>
+                    <p class="mt-1 mb-8 text-sm text-gray-400 text-center">Also: 1 conference paper accepted (to appear) and 1 journal article under review.</p>
 
                     <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Patent</h3>
                     <ul class="space-y-4">
@@ -799,19 +853,9 @@
                     </ol>
 
                     <h3 class="mt-10 mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Conference papers</h3>
+                    <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
                     <ol class="space-y-4">
-                        <li class="bg-gray-800 border border-gray-700 rounded-xl p-5">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-blue-500/20 text-blue-300 border-blue-500/40">IEEE</span>
-                                <span class="text-sm text-gray-400">2021</span>
-                            </div>
-                            <p class="mt-2 text-lg font-semibold text-white">Deep Learning Based Smart Parking for a Metropolitan Area</p>
-                            <p class="mt-1 text-sm text-gray-300">M. I. Iqbal, M. I. Leon, N. H. Tonmoy, <span class="text-white font-semibold underline decoration-blue-400/60 underline-offset-2">Jahidul Islam</span>, A. Ghosh</p>
-                            <p class="mt-1 text-sm text-gray-400"><em>2021 IEEE Region 10 Symposium (TENSYMP)</em>, pp. 1–5</p>
-                            <a href="https://doi.org/10.1109/TENSYMP52854.2021.9550904" target="_blank"
-                                class="mt-2 inline-block text-sm text-blue-400 hover:underline">DOI: 10.1109/TENSYMP52854.2021.9550904 →</a>
-                        </li>
-                        <li class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                        <li class="">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-blue-500/20 text-blue-300 border-blue-500/40">IEEE</span>
                                 <span class="text-sm text-gray-400">2020 · First author</span>
@@ -822,7 +866,19 @@
                             <a href="https://doi.org/10.1109/TENSYMP50017.2020.9230893" target="_blank"
                                 class="mt-2 inline-block text-sm text-blue-400 hover:underline">DOI: 10.1109/TENSYMP50017.2020.9230893 →</a>
                         </li>
+                        <li class="pt-4 border-t border-gray-700">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-blue-500/20 text-blue-300 border-blue-500/40">IEEE</span>
+                                <span class="text-sm text-gray-400">2021</span>
+                            </div>
+                            <p class="mt-2 text-lg font-semibold text-white">Deep Learning Based Smart Parking for a Metropolitan Area</p>
+                            <p class="mt-1 text-sm text-gray-300">M. I. Iqbal, M. I. Leon, N. H. Tonmoy, <span class="text-white font-semibold underline decoration-blue-400/60 underline-offset-2">Jahidul Islam</span>, A. Ghosh</p>
+                            <p class="mt-1 text-sm text-gray-400"><em>2021 IEEE Region 10 Symposium (TENSYMP)</em>, pp. 1–5</p>
+                            <a href="https://doi.org/10.1109/TENSYMP52854.2021.9550904" target="_blank"
+                                class="mt-2 inline-block text-sm text-blue-400 hover:underline">DOI: 10.1109/TENSYMP52854.2021.9550904 →</a>
+                        </li>
                     </ol>
+                    </div>
 
                     <!-- Manuscripts — set the status (In preparation / Submitted / Under review) and uncomment
                     <h3 class="mt-10 mb-4 text-sm font-semibold uppercase tracking-wider text-gray-300">Manuscripts</h3>
@@ -835,12 +891,11 @@
                         </li>
                     </ol>
                     -->
-                </div>
             </div>
         </section>
 
         <!-- Skills -->
-        <section id="skills" class="bg-slate-800">
+        <section id="skills" class="bg-gray-900">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
                 <h2 class="text-2xl font-bold text-white text-center mb-8">Technical Skills</h2>
 
@@ -1037,46 +1092,46 @@
                     <p class="text-sm leading-relaxed">Mentored students and teams for international robotics
                         competitions, covering robot design, programming and competition strategy. Teams won
                         <span class="text-white font-medium">1 gold, 2 silver and 2 bronze medals</span>.</p>
-                    <ul class="mt-4 divide-y divide-slate-700 border-t border-slate-700">
-                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2023</span>
-                            <div class="flex-1">
-                                <p class="font-medium text-white">World Robot Olympiad (WRO) — International Final</p>
-                                <p class="text-sm text-gray-400">Panama City, Panama · Future Innovators (Senior) · Team Robonium Bangladesh</p>
+                    <ul class="mt-4 md:columns-2 md:gap-8 border-t border-slate-700">
+                        <li class="py-2 flex items-center gap-3 border-b border-slate-700/60 text-sm break-inside-avoid">
+                            <span class="text-gray-400 w-10 shrink-0">2023</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">WRO International Final</p>
+                                <p class="text-xs text-gray-400">Panama · Future Innovators (Senior)</p>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0"><span class="text-sm text-gray-300">5th Place</span> <span class="px-2 py-0.5 rounded border text-xs font-semibold bg-gray-300/20 text-gray-200 border-gray-400/40">Silver</span></div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="text-sm text-gray-300 whitespace-nowrap">Silver</span></div>
                         </li>
-                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2023</span>
-                            <div class="flex-1">
-                                <p class="font-medium text-white">24th International Robot Olympiad (IRO)</p>
-                                <p class="text-sm text-gray-400">Phuket, Thailand · Robot in Movie (Challenge Group) · Team RoboTigers</p>
+                        <li class="py-2 flex items-center gap-3 border-b border-slate-700/60 text-sm break-inside-avoid">
+                            <span class="text-gray-400 w-10 shrink-0">2023</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">24th International Robot Olympiad</p>
+                                <p class="text-xs text-gray-400">Thailand · Robot in Movie</p>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded border text-xs font-semibold bg-orange-700/30 text-orange-300 border-orange-600/40">Bronze</span></div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="text-sm text-gray-300 whitespace-nowrap">Bronze</span></div>
                         </li>
-                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2020</span>
-                            <div class="flex-1">
-                                <p class="font-medium text-white">22nd International Robot Olympiad (IRO)</p>
-                                <p class="text-sm text-gray-400">Online · Daegu, South Korea · Robot in Movie · Team RoboTigers</p>
+                        <li class="py-2 flex items-center gap-3 border-b border-slate-700/60 text-sm break-inside-avoid">
+                            <span class="text-gray-400 w-10 shrink-0">2020</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">22nd International Robot Olympiad</p>
+                                <p class="text-xs text-gray-400">South Korea (online) · Robot in Movie</p>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded border text-xs font-semibold bg-yellow-500/20 text-yellow-300 border-yellow-500/40">Gold</span></div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="text-sm text-gray-300 whitespace-nowrap">Gold</span></div>
                         </li>
-                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2020</span>
-                            <div class="flex-1">
-                                <p class="font-medium text-white">22nd International Robot Olympiad (IRO)</p>
-                                <p class="text-sm text-gray-400">Online · Daegu, South Korea · Creative Category · Team RoboTigers</p>
+                        <li class="py-2 flex items-center gap-3 border-b border-slate-700/60 text-sm break-inside-avoid">
+                            <span class="text-gray-400 w-10 shrink-0">2020</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">22nd International Robot Olympiad</p>
+                                <p class="text-xs text-gray-400">South Korea (online) · Creative Category</p>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded border text-xs font-semibold bg-gray-300/20 text-gray-200 border-gray-400/40">Silver</span></div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="text-sm text-gray-300 whitespace-nowrap">Silver</span></div>
                         </li>
-                        <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                            <span class="text-sm text-gray-400 sm:w-12 shrink-0">2019</span>
-                            <div class="flex-1">
-                                <p class="font-medium text-white">International Robot D Challenge</p>
-                                <p class="text-sm text-gray-400">South Korea · Robot in Movie</p>
+                        <li class="py-2 flex items-center gap-3 border-b border-slate-700/60 text-sm break-inside-avoid">
+                            <span class="text-gray-400 w-10 shrink-0">2019</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-white leading-tight">International Robot D Challenge</p>
+                                <p class="text-xs text-gray-400">South Korea · Robot in Movie</p>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded border text-xs font-semibold bg-orange-700/30 text-orange-300 border-orange-600/40">Bronze</span></div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="text-sm text-gray-300 whitespace-nowrap">Bronze</span></div>
                         </li>
                     </ul>
                 </div>
@@ -1096,17 +1151,17 @@
                     <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
                         <h3 class="text-lg font-semibold text-white">Robotics Workshops</h3>
                         <p class="text-sm text-blue-400 mb-3">Universities, colleges &amp; schools</p>
-                        <p class="text-sm leading-relaxed">Conducted hands-on robotics workshops introducing students to
-                            robotics, embedded systems and IoT, including at:</p>
+                        <p class="text-sm leading-relaxed">Conducted hands-on robotics workshops for students at universities,
+                            colleges and schools across Bangladesh, introducing them to robotics, embedded systems and
+                            IoT. Host institutions include:</p>
                         <ul class="mt-3 list-disc ml-5 text-sm space-y-1">
                             <li>Dhaka International University, Dhaka</li>
                             <li>BRAC University, Dhaka</li>
                             <li>Bangladesh University of Business and Technology (BUBT), Dhaka</li>
                             <li>Begum Rokeya University, Rangpur</li>
                             <li>Cantonment Public School and College, Rangpur</li>
+                            <li>and many other schools and colleges across Bangladesh</li>
                         </ul>
-                        <p class="mt-3 text-sm text-gray-400">…and various other schools, colleges and institutions
-                            across Bangladesh.</p>
                     </div>
                 </div>
             </div>
@@ -1137,13 +1192,18 @@
                         </svg>
                         linkedin.com/in/jahidul-islam-rahat
                     </a>
+                    <a href="https://scholar.google.com/citations?user=07cfG2YAAAAJ&amp;hl=en" target="_blank"
+                        class="flex items-center gap-2 hover:text-white hover:underline">
+                        <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
+                        Google Scholar
+                    </a>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="py-4 bg-gray-950 border-t border-gray-800 text-center text-sm text-gray-400">
-        © 2026 Jahidul Islam Rahat · Last updated October 2026
+        © 2026 Jahidul Islam Rahat
     </footer>
 
     <!-- Full-view image lightbox -->
@@ -1167,6 +1227,7 @@
 
         document.querySelectorAll('.carousel').forEach(c => {
             const srcs = c.dataset.srcs.split(',');
+            const alts = (c.dataset.alts || '').split('|');
             const img = c.querySelector('img');
             const count = c.querySelector('.count');
             c.index = 0;
@@ -1174,6 +1235,7 @@
             c.show = n => {
                 c.index = (n + srcs.length) % srcs.length;
                 img.src = srcs[c.index];
+                if (alts[c.index]) img.alt = alts[c.index];
                 if (count) count.textContent = (c.index + 1) + ' / ' + srcs.length;
             };
             if (srcs.length > 1) {
@@ -1217,15 +1279,6 @@
             if (e.key === 'ArrowLeft' && lbCarousel.srcs.length > 1) stepLightbox(-1);
             if (e.key === 'ArrowRight' && lbCarousel.srcs.length > 1) stepLightbox(1);
         });
-        // Research & Projects | Patent & Publications tabs
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        function selectTab(id) {
-            tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
-            document.querySelectorAll('[role="tabpanel"]').forEach(p => p.classList.toggle('hidden', p.id !== id));
-            if (typeof fitProjectCards === 'function') fitProjectCards();
-        }
-        tabBtns.forEach(b => b.addEventListener('click', () => selectTab(b.dataset.tab)));
-        if (location.hash === '#publications') selectTab('panel-publications');
         // Project cards: when the text is taller than the photo beside it, clamp it and add Read more / Show less
         function fitProjectCards() {
             document.querySelectorAll('#projects article').forEach(art => {
